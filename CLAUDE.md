@@ -20,7 +20,7 @@ En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPho
 
 ## Funktioner
 
-1. **Velkomstskærm** ved hver start: tegningen, "Kom så, Helene!" og en tilfældig peptalk (`LINES`). Den forsvinder efter 3,5 sekunder eller ved et tryk. Et billede valgt under Hjælp vises i stedet for `helene.jpg`. Mangler begge, vises et stort forbogstav.
+1. **Velkomstskærm** ved hver start: tegningen, "Kom så, Helene!" og en peptalk fra `LINES` (100 korte linjer). `line()` trækker dem i blandet rækkefølge uden gentagelser, til alle er vist, og gemmer den resterende rækkefølge i `localStorage` under `tr_citat`. Den forsvinder efter 3,5 sekunder eller ved et tryk. Et billede valgt under Hjælp vises i stedet for `helene.jpg`. Mangler begge, vises et stort forbogstav.
 2. **I dag:** foreslår næste program i rækken A, B, C og varighed på 10, 15 eller 22 minutter.
    - A: Ben og knæ. B: Ryg, nakke og skuldre. C: Hele kroppen.
    - **På arbejdet:** 4 korte pauser i kontortøj uden gulv og udstyr (`PAUSE`: navn, undertekst, øvelser, sekunder): nakke og skuldre, ryg, lynpause og op og stå. Pauserne tæller ikke i ugemålet. `S` er den gamle siddepause, så gamle logs stadig passer.
@@ -45,7 +45,7 @@ En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemf�
 - `FOOD` i `retter.js`: frokostretterne som objekter `{n, c, p, t, h, f, i, s, tip}` (navn, kategori `kylling`/`kod`/`fisk`/`veg`, portioner, minutter, holdbarhed, kan fryses, ingredienser, trin, tip). Hold holdbarheden forsigtig: kød og kylling 2 til 3 dage, fisk og æg 1 til 2 dage, vegetar 3 dage. Navnene skal være unikke.
 - `S`: al tilstand, gemt som JSON i `localStorage` under nøglen `traening1`:
   `{log, lvl, goal, run, hist, tests, pain, fav, jump, jlog, efav}`. `restore()` bygger `S` op felt for felt, så nye felter skal også med der.
-- `tr_navn` og `tr_billede` ligger i `localStorage` for sig.
+- `tr_navn`, `tr_billede` og `tr_citat` ligger i `localStorage` for sig.
 - `render()` tegner den aktuelle `view` (`home`, `week`, `jump`, `food`, `help`, og den skjulte `run`) i `<main id="m">`. Træningen styres af `W` og `timer`.
 
 **Data:** Alt ligger kun på hendes telefon. Skift aldrig `KEY` eller strukturen i `S` uden en migrering, ellers mister hun sin historik. Nye felter skal have en standardværdi i `S`, så gamle data stadig kan indlæses. Adressen må ikke skifte, for `localStorage` er knyttet til den.
