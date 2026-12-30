@@ -42,6 +42,7 @@ html.sp,html.sp body{background:#16b3c9}html.sp body::before{display:none}
 .rec summary{position:relative;padding-right:52px}.fav{position:absolute;top:-6px;right:-6px;width:48px;height:48px;min-height:48px;padding:0;border:0;border-radius:50%;background:none;font-size:26px;line-height:1;color:var(--sub);box-shadow:none}.fav.on{color:var(--acc)}
 .go small{color:rgba(255,255,255,.9);font-weight:400}
 .eh{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.eh h1{flex:1}.eh p{flex:1}.eh .fav{position:static;flex:none;margin-top:2px}
+.hi{display:flex;align-items:center;justify-content:space-between;gap:12px}.hi>div{flex:1;min-width:0}.hi p.sub{margin:0}.av{flex:none;width:60px;height:60px;border-radius:50%;object-fit:cover;border:3px solid var(--acc);box-shadow:0 4px 14px rgba(209,32,127,.3);cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.chips button{flex:none;width:auto;min-height:40px;padding:6px 14px;border-radius:20px;font-size:15px}
 .rec summary{cursor:pointer;list-style:none}.rec summary::-webkit-details-marker{display:none}.rec h3{font-size:16px;margin:14px 0 4px}.rec ul,.rec ol{margin:4px 0;padding-left:22px}.rec li{margin:3px 0}
 .tc{margin:4px 0 18px}.tc svg{display:block;width:100%;height:auto;margin-top:6px;touch-action:pan-y}.tc svg text{font-size:11px;fill:var(--sub)}.tc svg .vl{font-size:13px;font-weight:600;fill:var(--text)}.gl{stroke:var(--line);stroke-width:1}.ln{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.pt{fill:var(--acc);stroke:var(--card);stroke-width:2}.cx{stroke:var(--sub);stroke-width:1;stroke-dasharray:3 3}.tip{min-height:1.5em;margin:2px 0}.tc ul{margin:4px 0;padding-left:20px}
@@ -114,7 +115,7 @@ function setPic(f){if(!f)return;const img=new Image(),u=new FileReader();
 function render(){
  $("n").innerHTML=[["home","I dag"],["week","Udvikling"],["jump","Sjip"],["food","Frokost"],["help","Hjælp"]].map(([v,t])=>`<button class="${view===v?"on":""}" onclick="go('${v}')">${t}</button>`).join("");
  if(view==="home"){const n=next(),c=week().length,h=new Date().getHours(),hi=h<10?"Godmorgen":h<18?"Hej":"Godaften";
-  m.innerHTML=`<p class="sub">${new Date().toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long"})}</p><h1>${hi}${NAME?", "+esc(NAME):""}</h1>
+  m.innerHTML=`<div class="hi"><div><p class="sub">${new Date().toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long"})}</p><h1>${hi}${NAME?", "+esc(NAME):""}</h1></div><img class="av" src="${PIC.startsWith("data:image/")?esc(PIC):"avatar.jpg"}" alt="" aria-hidden="true" onclick="splash()" onerror="this.remove()"></div>
   <div class="hero"><div class="ring" style="--p:${Math.min(100,c/S.goal*100)}%"><div>${c}/${S.goal}</div></div><div><b>Din uge</b><br>${c>=S.goal?"Ugemålet er nået. Flot!":c?"Godt i gang. Bliv ved.":"Den første træning venter."}</div></div>
   ${S.log.length&&(due().pain||due().test)?`<button class="big" onclick="go('week')"><b>${due().test?"Tid til en styrketest":"Hvordan har kroppen det?"}</b><br><small>Tager 2 minutter</small></button>`:""}
   <h2>Hvor lang tid har du?</h2><div class="row">${[[1,"10 min"],[2,"15 min"],[3,"22 min"]].map(([r,t])=>`<button class="${rounds===r?"on":""}" onclick="rounds=${r};render()">${t}</button>`).join("")}</div>

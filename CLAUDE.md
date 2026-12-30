@@ -14,6 +14,7 @@ En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPho
 | `index.html` | Hele appen: HTML, CSS og JavaScript i én fil. Ingen build, ingen afhængigheder. |
 | `helene.jpg` | Tegningen til velkomstskærmen (1008 × 1792). |
 | `apple-touch-icon.png` | iOS-ikon, 180 × 180, et udsnit af tegningen (ansigt og overkrop). |
+| `avatar.jpg` | Rundt hovedikon ved hilsenen på I dag, 192 × 192, udsnit af tegningen. Et eget billede valgt under Hjælp vises i stedet. Et tryk viser velkomsten. |
 | `retter.js` | Frokostretterne (`FOOD`). Indlæses før appens script i `index.html`. |
 | `.nojekyll` | Får Pages til at sende filerne ud direkte uden Jekyll. |
 
