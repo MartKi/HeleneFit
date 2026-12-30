@@ -14,6 +14,7 @@ En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPho
 | `index.html` | Hele appen: HTML, CSS og JavaScript i én fil. Ingen build, ingen afhængigheder. |
 | `helene.jpg` | Tegningen til velkomstskærmen (1008 × 1792). |
 | `apple-touch-icon.png` | iOS-ikon, 180 × 180, et udsnit af tegningen. |
+| `retter.js` | Frokostretterne (`FOOD`). Indlæses før appens script i `index.html`. |
 | `.nojekyll` | Får Pages til at sende filerne ud direkte uden Jekyll. |
 
 ## Funktioner
@@ -26,7 +27,7 @@ En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPho
 4. **Udvikling:** ugemål, niveauskift over tid, træninger pr. måned, månedlig styrketest og en ugentlig score fra 0 til 10 for ryg/nakke, skuldre og knæ.
    - Hver styrketest har sin egen lille linjegraf (`chart()`), med egen y-akse fra 0. Tryk på grafen viser dato og tal (`tip()`), og "Vis tallene" viser alle målinger som tekst. Grafen kræver mindst to målinger.
 5. **Løb:** en gå/løb-plan i trin (`RUN`).
-6. **Frokost:** 8 sunde retter, der kan laves på forhånd (`FOOD`), med ingredienser, fremgangsmåde, holdbarhed og en kort guide til opbevaring.
+6. **Frokost:** 57 sunde retter, der kan laves på forhånd, med ingredienser, fremgangsmåde, holdbarhed og en kort guide til opbevaring. Filtre (`FCAT`) for kylling og kalkun, kød, fisk, vegetar, kan fryses og højst 20 minutter. Knappen "Foreslå en ret" (`fpick()`) åbner en tilfældig ret inden for det valgte filter.
 7. **Hjælp:** navn, billede, sikkerhedskopi (kopiér og gendan).
 
 En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemført. Hver gennemført øvelse gemmes med det samme.
@@ -37,7 +38,7 @@ En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemf�
 - `P`: de tre programmer og deres øvelser.
 - `RUN`: trinene i løbeplanen.
 - `V`: fast video pr. øvelse, `[YouTube-id, kanal]`. Videoerne er valgt ud fra titel og kanal, ikke set igennem. Tjek en video, før du skifter den ud.
-- `FOOD`: frokostretterne, `[navn, portioner, tid, holdbarhed, kan fryses, ingredienser, trin, tip]`. Hold holdbarheden forsigtig: kød 2 til 3 dage, fisk og æg 1 til 2 dage.
+- `FOOD` i `retter.js`: frokostretterne som objekter `{n, c, p, t, h, f, i, s, tip}` (navn, kategori `kylling`/`kod`/`fisk`/`veg`, portioner, minutter, holdbarhed, kan fryses, ingredienser, trin, tip). Hold holdbarheden forsigtig: kød og kylling 2 til 3 dage, fisk og æg 1 til 2 dage, vegetar 3 dage. Navnene skal være unikke.
 - `S`: al tilstand, gemt som JSON i `localStorage` under nøglen `traening1`:
   `{log, lvl, goal, run, hist, tests, pain}`.
 - `tr_navn` og `tr_billede` ligger i `localStorage` for sig.
