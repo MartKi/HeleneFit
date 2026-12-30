@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Min træning</title>
+<meta name="claude:search" content="En dansk træningsapp til mobilen med korte styrkeprogrammer med håndvægte og kettlebells for ben, ryg, nakke og skuldre. Den har en personlig velkomstskærm. Man vælger program og varighed, følger en timer og ser sin uge. Indeholder også korte siddepauser og en gå og løb plan.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Træning">
+<style>
+:root{--bg:#f4efe8;--card:#fffdf9;--text:#1f2a27;--sub:#66706b;--line:#e8e0d4;--acc:#1c6b5a;--acc2:#0f4238;--on:#fff;--warm:#e58b62;--sh:0 6px 20px rgba(60,45,25,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1413;--card:#19201e;--text:#f0f2ee;--sub:#a2ada8;--line:#2a3431;--acc:#66cbb0;--acc2:#2f7d6b;--on:#08201a;--warm:#f0a07a;--sh:0 6px 20px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 -apple-system,system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:24px 18px 110px;animation:up .35s ease}
+h1,h2,.clock,.sname{font-family:ui-serif,"New York",Georgia,serif;letter-spacing:-.01em}h1{font-size:30px;line-height:1.2;margin:4px 0 14px}h2{font-size:19px;margin:26px 0 8px}p{margin:6px 0}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:10px 0;box-shadow:var(--sh)}
+button,.btn{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:50px;cursor:pointer;transition:transform .12s}
+button:active{transform:scale(.97)}button:disabled{opacity:.4}
+.big{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px;border-radius:20px;box-shadow:var(--sh)}
+.prog{display:flex;align-items:center;gap:14px}.ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--acc);color:var(--on);font:600 20px ui-serif,Georgia,serif}
+.go{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;font-weight:600;text-align:center;width:100%;min-height:58px;box-shadow:var(--sh)}
+.on{border:2px solid var(--acc)}.row{display:flex;gap:10px;margin:10px 0}.row>*{flex:1}
+.hero{display:flex;align-items:center;gap:16px;border-radius:24px;padding:18px;color:#fff;background:linear-gradient(135deg,#1c6b5a,#0f4238);box-shadow:var(--sh)}
+.ring{flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--warm) var(--p),rgba(128,128,128,.25) 0)}
+.ring>div{border-radius:50%;display:grid;place-items:center}
+.hero .ring{width:74px;height:74px}.hero .ring>div{width:60px;height:60px;background:#155446;font-weight:600}
+.timer{width:220px;height:220px;margin:18px auto}.timer>div{width:196px;height:196px;background:var(--bg)}
+small,.sub{color:var(--sub);font-size:14px}a{color:var(--acc)}.clock{font-size:68px;font-variant-numeric:tabular-nums}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -4px 20px rgba(0,0,0,.07)}
+nav button{flex:1;padding:8px 2px;font-size:14px;border:0;background:none;color:var(--sub)}nav button.on{border:0;background:var(--bg);color:var(--acc);font-weight:600}
+textarea,select,input[type=number],input[type=text]{width:100%;font:16px -apple-system,system-ui,sans-serif;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px}
+#splash{position:fixed;inset:0;z-index:9;border:0;border-radius:0;width:100%;height:100%;padding:0;color:#fff;background:#12a9d6;display:block;overflow:hidden}
+#splash:active{transform:none}#splash[hidden]{display:none}
+.mono{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:30vh;font-size:min(60vw,320px);font-weight:800;line-height:1;color:rgba(255,255,255,.9);background:radial-gradient(circle at 30% 20%,#ffb36b,#ff6f61 45%,#12a9d6);animation:pop .6s ease-out}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:pop .6s ease-out}
+.cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:90px 20px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.82) 55%)}
+.cap small{color:#ddd}.sname{font-size:36px;animation:up .6s .2s both}
+@keyframes pop{from{transform:scale(1.08);opacity:0}}@keyframes up{from{transform:translateY(10px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+summary{cursor:pointer;color:var(--acc);font-weight:600;padding:10px 0}
+</style>
+</head>
+<body>
+<button id="splash" hidden></button>
+<main id="m"></main>
+<nav id="n"></nav>
+<script>
+// Hver øvelse: [navn-nøgle, [let, normal, svær], tip]
+const E={
+stol:[["Rejs dig fra høj stol","Rejs dig fra stol","Squat til stol med kettlebell"],"Fødder i hoftebredde. Knæ peger samme vej som tæer. Hold evt. vægten ind til brystet.","chair squat"],
+bro:[["Lille bækkenløft","Bækkenløft","Bækkenløft med håndvægt på hoften"],"Spænd i balderne. Løft uden at svaje i lænden.","glute bridge"],
+step:[["Step op på lavt trin med støtte","Step op på trin","Step op med håndvægte"],"Hold i gelænderet. Skift ben halvvejs.","step up exercise"],
+taa:[["Tåhævninger siddende","Tåhævninger stående","Tåhævninger på ét ben"],"Op på tæer, langsomt ned. Støt dig til væggen.","calf raise"],
+side:[["Benløft til siden, stående","Benløft liggende på siden","Liggende benløft med pause i toppen"],"Styrker hoften, som hjælper med at styre knæet. Skift side halvvejs.","side leg raise"],
+push:[["Armstrækning mod væg","Armstrækning mod køkkenbord","Armstrækning på knæ"],"Kroppen som en planke. Bordet skal stå fast.","incline push up"],
+ro:[["Træk skulderblade sammen","Roning med håndvægt","Roning med tung kettlebell"],"Støt den ene hånd på bordet, ret ryg. Træk albuen bagud. Skift arm halvvejs.","one arm dumbbell row"],
+loft:[["Hoftebøj uden vægt","Dødløft med kettlebell","Dødløft med tung kettlebell"],"Skub numsen bagud, hold ryggen ret og vægten tæt på kroppen.","kettlebell deadlift"],
+engel:[["Armcirkler","Vægengle","Vægengle med pause"],"Stå med ryggen mod væg. Gå kun så højt, som det er behageligt.","wall angels"],
+hage:[["Hagen ind, siddende","Hagen ind mod væg","Hagen ind, hold 5 sekunder"],"Lav en lille dobbelthage uden at kigge ned.","chin tuck"],
+fugl:[["Fuglehund, kun arme","Fuglehund, kun ben","Fuglehund, arm og ben"],"På alle fire. Hold ryggen rolig. Kan laves stående mod et bord.","bird dog exercise"],
+bug:[["Død bille, kun arme","Død bille, ét ben ad gangen","Død bille, arm og ben"],"På ryggen. Hold lænden roligt mod gulvet.","dead bug exercise"],
+split:[["Halv udfaldsstilling med støtte","Split squat med støtte","Split squat"],"Lille bevægelse er fint. Skift ben halvvejs.","split squat"],
+march:[["March på stedet","March på stedet","March med høje knæ"],"Rolig start. Sving med armene.","marching in place warm up"],
+skul:[["Skulderrul","Skulderrul","Store armsving"],"Store, rolige cirkler.","shoulder warm up"],
+hofte:[["Hoftecirkler","Hoftecirkler","Bensving med støtte"],"Løsn op i hofter og knæ.","hip warm up"]};
+const P={A:["Ben og knæ",["stol","bro","step","taa","side"]],B:["Ryg, nakke og skuldre",["push","ro","engel","hage","fugl"]],C:["Hele kroppen",["stol","push","loft","bug","split"]]};
+const RUN=["Gå rask i 30 minutter","8 x (1 min løb, 2 min gang)","8 x (2 min løb, 2 min gang)","6 x (3 min løb, 90 sek gang)","4 x (5 min løb, 2 min gang)","2 x (10 min løb, 3 min gang)","25 minutters roligt løb"];
+const KEY="traening1";
+let S={log:[],lvl:{},goal:2,run:0,hist:[],tests:[],pain:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+let saved=true;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){saved=false}};
+const $=id=>document.getElementById(id),m=$("m");
+let view="home",rounds=2,W=null,timer=null;
+const monday=d=>{d=new Date(d);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return +d};
+const week=()=>S.log.filter(x=>x.full&&monday(x.t)===monday(Date.now()));
+const next=()=>{const l=[...S.log].reverse().find(x=>P[x.p]);return l?{A:"B",B:"C",C:"A"}[l.p]:"A"};
+const video=k=>`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(E[k][2]+" proper form")}" target="_blank" rel="noopener">Se video af øvelsen</a>`;
+function go(v){stop();W=null;view=v;render();scrollTo(0,0)}
+function stop(){clearInterval(timer);timer=null}
+const get=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}},put=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k);return true}catch(e){return false}};
+let NAME=get("tr_navn")||"Helene",PIC=get("tr_billede");
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LINES=["Superkræfter bygges ét sæt ad gangen","Stærk ryg, stolt holdning","10 minutter slår 0 minutter","Dine knæ siger tak"];
+function splash(){const el=$("splash"),n=esc(NAME);
+ el.innerHTML=`${PIC.startsWith("data:image/")?`<img class="art" src="${esc(PIC)}" alt="Tegning af ${n||"dig"} i superform">`:`<span class="mono" aria-hidden="true">${n?n[0]:"★"}</span>`}<span class="cap"><span class="sname">${n?"Kom så, "+n+"!":"Kom så!"}</span><span>${LINES[Math.floor(Math.random()*LINES.length)]}</span><small>Tryk for at fortsætte</small></span>`;
+ el.hidden=false;const hide=()=>el.hidden=true;el.onclick=hide;setTimeout(hide,3500)}
+function setName(v){NAME=v.trim().slice(0,30);put("tr_navn",NAME)}
+function setPic(f){if(!f)return;const img=new Image(),u=new FileReader();
+ const fail=()=>$("pmsg").textContent="Billedet kunne ikke gemmes. Prøv et andet.";
+ u.onload=()=>{img.onload=()=>{const c=document.createElement("canvas"),z=Math.min(1,1400/Math.max(img.width,img.height));c.width=Math.round(img.width*z);c.height=Math.round(img.height*z);c.getContext("2d").drawImage(img,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",.85);if(put("tr_billede",d)){PIC=d;splash()}else fail()};img.onerror=fail;img.src=u.result};u.onerror=fail;u.readAsDataURL(f)}
+function render(){
+ $("n").innerHTML=[["home","I dag"],["week","Udvikling"],["run","Løb"],["help","Hjælp"]].map(([v,t])=>`<button class="${view===v?"on":""}" onclick="go('${v}')">${t}</button>`).join("");
+ if(view==="home"){const n=next(),c=week().length,h=new Date().getHours(),hi=h<10?"Godmorgen":h<18?"Hej":"Godaften";
+  m.innerHTML=`<p class="sub">${new Date().toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long"})}</p><h1>${hi}${NAME?", "+esc(NAME):""}</h1>
+  <div class="hero"><div class="ring" style="--p:${Math.min(100,c/S.goal*100)}%"><div>${c}/${S.goal}</div></div><div><b>Din uge</b><br>${c>=S.goal?"Ugemålet er nået. Flot!":c?"Godt i gang. Bliv ved.":"Den første træning venter."}</div></div>
+  ${S.log.length&&(due().pain||due().test)?`<button class="big" onclick="go('week')"><b>${due().test?"Tid til en styrketest":"Hvordan har kroppen det?"}</b><br><small>Tager 2 minutter</small></button>`:""}
+  <h2>Hvor lang tid har du?</h2><div class="row">${[[1,"10 min"],[2,"15 min"],[3,"22 min"]].map(([r,t])=>`<button class="${rounds===r?"on":""}" onclick="rounds=${r};render()">${t}</button>`).join("")}</div>
+  <h2>Vælg program</h2>${Object.entries(P).map(([k,p])=>`<button class="big prog ${k===n?"on":""}" onclick="start('${k}')"><span class="ico">${k}</span><span><b>${p[0]}</b><br><small>${k===n?"Forslag til i dag":"Tryk for at starte"}</small></span></button>`).join("")}
+  <h2>Siddet længe?</h2><button class="big prog" onclick="start('S')"><span class="ico" style="background:var(--warm)">3</span><span><b>Pause på 3 minutter</b><br><small>Nakke, skuldre og ben</small></span></button>`;}
+ else if(view==="week")progress();
+ else if(view==="run"){
+  m.innerHTML=`<h1>Klar til løb</h1><p>Start først, når du har trænet styrke nogle uger og kan gå rask i 30 minutter uden ondt. Løb højst hver anden dag. Gentag et trin, så længe du har brug for det.</p>
+  ${RUN.map((t,i)=>`<button class="big ${S.run===i?"on":""}" onclick="S.run=${i};save();render()"><b>Trin ${i+1}</b><br><small>${t}${S.run===i?". Du er her":""}</small></button>`).join("")}<p class="sub">Varm op med 5 minutters gang. Tempoet skal være så roligt, at du kan tale.</p>`;}
+ else{m.innerHTML=`<h1>Hjælp</h1><div class="card"><b>Smerteregel (tommelfingerregel)</b><p>Let ømhed er normalt. Stop ved skarp smerte, hævelse eller smerte, der stadig er værre næste dag. Vælg en lettere version næste gang.</p></div>
+  <div class="card"><b>Tal med en læge først</b><p>hvis du har smerter i forvejen, hjertesygdom, forhøjet blodtryk, er gravid eller bliver svimmel. Får du brystsmerter eller unormal åndenød, så stop og ring 112.</p></div>
+  <div class="card"><b>Gør den personlig</b><p><label for="nm">Dit navn</label></p><input type="text" id="nm" value="${esc(NAME)}" maxlength="30" oninput="setName(this.value)">
+  <p><label for="pf">Billede til velkomstskærmen</label></p><input type="file" id="pf" accept="image/*" onchange="setPic(this.files[0])"><p id="pmsg" aria-live="polite"></p><div class="row"><button onclick="splash()">Vis velkomst</button><button onclick="PIC='';put('tr_billede','');splash()">Fjern billedet</button></div></div>
+  <div class="card"><b>Læg på hjemmeskærmen</b><p>Åbn siden i Safari, tryk på Del og vælg Føj til hjemmeskærm.</p></div>
+  <h2>Sikkerhedskopi</h2><p class="sub">Dine data ligger kun på denne telefon.</p><textarea id="bk" rows="4" aria-label="Sikkerhedskopi">${JSON.stringify(S).replace(/</g,"&lt;")}</textarea>
+  <div class="row"><button onclick="copy()">Kopiér</button><button onclick="restore()">Gendan fra feltet</button></div><p id="msg" aria-live="polite"></p>`;}
+}
+function copy(){const b=$("bk");b.select();navigator.clipboard.writeText(b.value).then(()=>$("msg").textContent="Kopieret. Gem teksten i Noter.").catch(()=>$("msg").textContent="Hold fingeren på teksten og vælg Kopiér.")}
+function restore(){try{const d=JSON.parse($("bk").value);if(!Array.isArray(d.log))throw 0;const num=(v,hi)=>Math.min(hi,Math.max(0,Math.round(+v)||0)),list=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==="number");
+ S={log:list(d.log).map(x=>({t:x.t,p:String(x.p).slice(0,1),full:!!x.full,feel:["Let","Passende","Hårdt"].includes(x.feel)?x.feel:"",...(x.of?{n:num(x.n,99),of:num(x.of,99)}:{})})),lvl:Object.fromEntries(Object.entries(Object(d.lvl)).filter(([k])=>E[k]).map(([k,v])=>[k,num(v,2)])),goal:d.goal===3?3:2,run:num(d.run,6),
+ hist:list(d.hist).filter(x=>E[x.k]).map(x=>({t:x.t,k:x.k,from:num(x.from,2),l:num(x.l,2)})),tests:list(d.tests).map(x=>({t:x.t,chair:num(x.chair,999),push:num(x.push,999),...Object.fromEntries(["goblet","row"].filter(k=>+x["kg_"+k]>0).flatMap(k=>[[k,num(x[k],999)],["kg_"+k,Math.min(60,+x["kg_"+k])]]))})),pain:list(d.pain).map(x=>({t:x.t,ryg:num(x.ryg,10),skulder:num(x.skulder,10),knae:num(x.knae,10)}))};save();$("msg").textContent="Gendannet."}catch(e){$("msg").textContent="Teksten kunne ikke læses. Indsæt hele kopien."}}
+function start(p){
+ let steps=[];
+ if(p==="S")steps=["hage","skul","stol"].map(k=>({k,d:45,r:10}));
+ else{steps=["march","skul","hofte"].map(k=>({k,d:45,r:10,w:1}));
+  for(let i=0;i<rounds;i++)P[p][1].forEach(k=>steps.push({k,d:45,r:30}));}
+ W={p,steps,i:0,t:0,rest:false,done:0};view="work";draw();scrollTo(0,0)}
+function draw(){
+ const s=W.steps[W.i],k=s.k,l=Math.min(2,Math.max(0,S.lvl[k]??(k==="march"||k==="skul"||k==="hofte"?1:0)));
+ if(!timer)W.t=W.held??(W.rest?s.r:s.d);
+ m.innerHTML=`<p class="sub">${W.p==="S"?"Siddepause":P[W.p][0]}. Øvelse ${W.i+1} af ${W.steps.length}${s.w?" (opvarmning)":""}</p>
+ <h1>${W.rest?"Pause. Næste: ":""}${E[k][0][l]}</h1><p>${E[k][1]}</p><p>${video(k)}</p><div class="ring timer" id="r" style="--p:${W.t/(W.rest?s.r:s.d)*100}%"><div><div class="clock" id="c">${W.t}</div></div></div>
+ <button class="go" onclick="toggle()">${timer?"Sæt på pause":W.rest?"Start pausen":"Start øvelsen"}</button>
+ <div class="row"><button onclick="level(-1)" ${l===0?"disabled":""}>Lettere</button><button onclick="level(1)" ${l===2?"disabled":""}>Sværere</button></div>
+ <div class="row"><button onclick="skip()">Spring over</button><button onclick="go('home')">Afslut</button></div>`}
+function level(d){const k=W.steps[W.i].k,base=S.lvl[k]??(["march","skul","hofte"].includes(k)?1:0);const nl=Math.min(2,Math.max(0,base+d));if(nl===base)return draw();S.lvl[k]=nl;
+ const today=new Date().toDateString(),i=S.hist.findIndex(x=>x.k===k&&new Date(x.t).toDateString()===today),from=i<0?base:S.hist[i].from;
+ if(i>=0)S.hist.splice(i,1);if(from!==nl)S.hist.push({t:Date.now(),k,from,l:nl});S.hist=S.hist.slice(-200);save();draw()}
+function toggle(){if(timer){stop();const c=W.t;draw();W.t=c;$("c").textContent=c;W.held=c;return}
+ navigator.wakeLock?.request("screen").catch(()=>{});
+ let left=W.held??W.t;W.held=null;const end=Date.now()+left*1000;
+ timer=setInterval(()=>{W.t=Math.max(0,Math.ceil((end-Date.now())/1000));$("c").textContent=W.t;const s=W.steps[W.i];$("r").style.setProperty("--p",W.t/(W.rest?s.r:s.d)*100+"%");if(W.t===0)advance(true)},250);draw();$("c").textContent=left}
+function advance(auto){
+ const s=W.steps[W.i];stop();W.held=null;
+ if(!W.rest){if(auto&&!s.w){W.done++;record()}if(W.i===W.steps.length-1)return finish();if(auto){W.rest=true;W.i++;W.steps[W.i].r=s.r;draw();toggle();return}}
+ else{W.rest=false;draw();if(auto)toggle();return}
+ W.i++;draw()}
+function skip(){stop();W.held=null;if(W.rest){W.rest=false;draw();return}advance(false)}
+function record(){const main=W.steps.filter(x=>!x.w).length;
+ if(!W.e){W.e={t:Date.now(),p:W.p,full:false,feel:""};S.log.push(W.e);S.log=S.log.slice(-300)}
+ W.e.full=W.p!=="S"&&W.done>=main/2;W.e.n=W.done;W.e.of=main;save()}
+function finish(){
+ if(!W.done)return go("home");
+ const e=W.e;view="done";W.i=W.steps.length-1;
+ m.innerHTML=`<h1>Godt gået</h1><p>Du gennemførte ${W.done} øvelser.${e.full?" Den tæller med i din uge.":""}</p><h2>Hvordan føltes det?</h2><div class="row">${["Let","Passende","Hårdt"].map(f=>`<button onclick="feel('${f}')">${f}</button>`).join("")}</div>${saved?"":"<p>Telefonen kunne ikke gemme træningen.</p>"}`}
+function feel(f){if(W&&W.e)W.e.feel=f;save();go("week")}
+const AREAS=[["ryg","Ryg og nakke"],["skulder","Skuldre"],["knae","Knæ"]],TESTS=[["chair","Rejse sig fra stol"],["push","Armstrækninger mod bord"]],WT=[["goblet","Squat til stol med kettlebell"],["row","Roning med håndvægt, pr. arm"]];
+const day=t=>new Date(t).toLocaleDateString("da-DK",{day:"numeric",month:"short"});
+const due=()=>({pain:!S.pain.some(x=>monday(x.t)===monday(Date.now())),test:!S.tests.length||Date.now()-S.tests.at(-1).t>27*864e5});
+function savePain(){const v={t:Date.now()};for(const[k]of AREAS){const x=$("p_"+k).value;if(x===""){$("perr").textContent="Vælg et tal for alle tre.";return}v[k]=+x}
+ S.pain=S.pain.filter(x=>monday(x.t)!==monday(v.t)).concat(v).slice(-200);save();render()}
+function saveTest(){const v={t:Date.now()};for(const[k]of TESTS){const x=$("t_"+k).value;if(!/^\d{1,3}$/.test(x)){$("terr").textContent="Skriv et helt tal i begge felter.";return}v[k]=+x}
+ for(const[k,n]of WT){const x=$("t_"+k).value,kg=$("kg_"+k).value.replace(",",".");if(x===""&&kg==="")continue;
+  if(!/^\d{1,3}$/.test(x)||!(+kg>0&&+kg<=60)){$("terr").textContent="Udfyld både kg og antal for "+n+", eller lad begge være tomme.";return}v[k]=+x;v["kg_"+k]=+kg}
+ const d=new Date().toDateString();S.tests=S.tests.filter(x=>new Date(x.t).toDateString()!==d).concat(v).slice(-100);save();render()}
+let tid=null;
+function half(){clearInterval(tid);const end=Date.now()+30000;const tick=()=>{const el=$("half");if(!el)return clearInterval(tid);const l=Math.max(0,Math.ceil((end-Date.now())/1000));el.textContent=l?l+" sek":"Stop! Start 30 sek igen";if(!l)clearInterval(tid)};tick();tid=setInterval(tick,250)}
+const wtrend=k=>{const l=S.tests.filter(x=>x["kg_"+k]>0),f=x=>`${String(x["kg_"+k]).replace(".",",")} kg × ${x[k]}`;return!l.length?"Ingen målinger endnu":l.length<2?f(l[0]):`${f(l[0])} → <b>${f(l.at(-1))}</b> siden ${day(l[0].t)}`};
+function progress(){
+ const c=week().length,now=new Date();
+ const months=[3,2,1,0].map(i=>{const d=new Date(now.getFullYear(),now.getMonth()-i,1);return[d.toLocaleDateString("da-DK",{month:"short"}),S.log.filter(x=>{const y=new Date(x.t);return x.full&&y.getMonth()===d.getMonth()&&y.getFullYear()===d.getFullYear()}).length]});
+ const max=Math.max(1,...months.map(x=>x[1]));
+ const trend=(list,k,unit)=>{if(!list.length)return"Ingen målinger endnu";const a=list[0][k],b=list.at(-1)[k];return list.length<2?`${b}${unit}`:`${a} → <b>${b}${unit}</b> siden ${day(list[0].t)}`};
+ const opt=`<option value="">Vælg</option>`+Array.from({length:11},(_,i)=>`<option>${i}</option>`).join("");
+ m.innerHTML=`<h1>Min udvikling</h1>
+ <div class="hero"><div class="ring" style="--p:${Math.min(100,c/S.goal*100)}%"><div>${c}/${S.goal}</div></div><div><b>Denne uge</b><br>${c>=S.goal?"Ugemålet er nået.":"Et skridt ad gangen."}</div></div>
+ <div class="row">${[2,3].map(g=>`<button class="${S.goal===g?"on":""}" onclick="S.goal=${g};save();render()">Mål: ${g} om ugen</button>`).join("")}</div>
+ <h2>Træninger pr. måned</h2><div class="card" style="display:flex;gap:12px;align-items:flex-end;text-align:center">${months.map(([n,v])=>`<div style="flex:1"><b>${v}</b><div style="height:${4+v/max*70}px;background:var(--acc);border-radius:8px;margin:4px 0"></div><small>${n}</small></div>`).join("")}</div>
+ <h2>Styrke</h2><div class="card">${TESTS.map(([k,n])=>`<p>${n}<br><small>${trend(S.tests,k," gange")}</small></p>`).join("")}
+ ${WT.map(([k,n])=>`<p>${n}<br><small>${wtrend(k)}</small></p>`).join("")}
+ <details ${due().test?"open":""}><summary>Tag månedens test</summary><p class="sub">Så mange pæne gentagelser du kan på 30 sekunder. Brug samme stol og bord hver gang. Stop ved smerter.</p><button class="go" onclick="half()"><span id="half">Start 30 sek</span></button>${TESTS.map(([k,n])=>`<p><label for="t_${k}">${n}</label></p><input type="number" id="t_${k}" inputmode="numeric" min="0" max="999">`).join("")}<h2>Med vægt (valgfrit)</h2><p class="sub">Vent til teknikken sidder, typisk efter et par uger. Vælg en vægt, du roligt kan løfte mindst 10 gange. 30 sekunder pr. øvelse og pr. arm.</p>${WT.map(([k,n])=>`<p>${n}</p><div class="row"><input type="text" inputmode="decimal" id="kg_${k}" placeholder="kg" aria-label="${n}, kg"><input type="number" inputmode="numeric" id="t_${k}" placeholder="antal" min="0" max="999" aria-label="${n}, antal"></div>`).join("")}<p id="terr" aria-live="polite"></p><button class="big" onclick="saveTest()">Gem test</button></details></div>
+ <h2>Smerter</h2><div class="card">${AREAS.map(([k,n])=>`<p>${n}<br><small>${trend(S.pain,k," af 10")}</small></p>`).join("")}<small>Lavere er bedre.</small>
+ <details ${due().pain?"open":""}><summary>Registrér denne uge</summary><p class="sub">0 er ingen smerte, 10 er værst tænkelige.</p>${AREAS.map(([k,n])=>`<p><label for="p_${k}">${n}</label></p><select id="p_${k}">${opt}</select>`).join("")}<p id="perr" aria-live="polite"></p><button class="big" onclick="savePain()">Gem</button></details></div>
+ <h2>Niveauskift</h2><div class="card">${S.hist.length?S.hist.slice(-8).reverse().map(x=>`<p>${x.l>x.from?"▲":"▼"} ${E[x.k][0][x.l]}<br><small>${day(x.t)}</small></p>`).join(""):"<p class='sub'>Når du vælger Lettere eller Sværere, kan du se det her.</p>"}</div>
+ <h2>Seneste</h2>${S.log.length?S.log.slice(-10).reverse().map(x=>`<div class="card">${new Date(x.t).toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long"})}<br><small>${P[x.p]?P[x.p][0]:"Siddepause"}${x.of?", "+x.n+" af "+x.of+" øvelser":""}${x.feel?", "+x.feel.toLowerCase():""}</small></div>`).join(""):"<p>Din første træning dukker op her.</p>"}`}
+render();splash();
+</script>
+</body>
+</html>
