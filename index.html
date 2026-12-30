@@ -34,6 +34,7 @@ nav button{flex:1;padding:8px 2px;font-size:14px;border:0;background:none;color:
 textarea,select,input[type=number],input[type=text]{width:100%;font:16px -apple-system,system-ui,sans-serif;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px}
 #splash{position:fixed;inset:0;z-index:9;border:0;border-radius:0;width:100%;height:100%;padding:0;color:#fff;background:#12a9d6;display:block;overflow:hidden}
 #splash:active{transform:none}#splash[hidden]{display:none}
+.tc{margin:4px 0 18px}.tc svg{display:block;width:100%;height:auto;margin-top:6px;touch-action:pan-y}.tc svg text{font-size:11px;fill:var(--sub)}.tc svg .vl{font-size:13px;font-weight:600;fill:var(--text)}.gl{stroke:var(--line);stroke-width:1}.ln{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.pt{fill:var(--acc);stroke:var(--card);stroke-width:2}.cx{stroke:var(--sub);stroke-width:1;stroke-dasharray:3 3}.tip{min-height:1.5em;margin:2px 0}.tc ul{margin:4px 0;padding-left:20px}
 .mono{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:30vh;font-size:min(60vw,320px);font-weight:800;line-height:1;color:rgba(255,255,255,.9);background:radial-gradient(circle at 30% 20%,#ffe23a,#ec2f8c 45%,#1fb6e0);animation:pop .6s ease-out}
 .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:pop .6s ease-out}
 .cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:90px 20px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.82) 55%)}
@@ -162,7 +163,29 @@ function saveTest(){const v={t:Date.now()};for(const[k]of TESTS){const x=$("t_"+
  const d=new Date().toDateString();S.tests=S.tests.filter(x=>new Date(x.t).toDateString()!==d).concat(v).slice(-100);save();render()}
 let tid=null;
 function half(){clearInterval(tid);const end=Date.now()+30000;const tick=()=>{const el=$("half");if(!el)return clearInterval(tid);const l=Math.max(0,Math.ceil((end-Date.now())/1000));el.textContent=l?l+" sek":"Stop! Start 30 sek igen";if(!l)clearInterval(tid)};tick();tid=setInterval(tick,250)}
-const wtrend=k=>{const l=S.tests.filter(x=>x["kg_"+k]>0),f=x=>`${String(x["kg_"+k]).replace(".",",")} kg × ${x[k]}`;return!l.length?"Ingen målinger endnu":l.length<2?f(l[0]):`${f(l[0])} → <b>${f(l.at(-1))}</b> siden ${day(l[0].t)}`};
+// Lille linjegraf for én styrketest. Én serie, egen akse, tryk/hover viser dato og tal.
+const chart=(k,n,unit,kgk)=>{const l=S.tests.filter(x=>x[k]>=0&&(!kgk||x[kgk]>0));
+ if(!l.length)return`<div class="tc"><b>${n}</b><p class="sub">Ingen målinger endnu.</p></div>`;
+ const lab=x=>`${day(x.t)}: ${x[k]} ${unit}${kgk?` med ${String(x[kgk]).replace(".",",")} kg`:""}`;
+ if(l.length<2)return`<div class="tc"><b>${n}</b><p class="sub">Første måling: <b>${lab(l[0])}</b>. Grafen kommer efter næste test.</p></div>`;
+ const W=320,H=130,L=28,R=14,T=18,B=22,t0=l[0].t,t1=l.at(-1).t,mx=Math.max(...l.map(x=>x[k])),top=Math.max(4,Math.ceil(mx*1.15/4)*4);
+ const X=(x,i)=>L+(t1>t0?(x.t-t0)/(t1-t0):i/(l.length-1))*(W-L-R),Y=v=>T+(1-v/top)*(H-T-B);
+ const pts=l.map((x,i)=>[X(x,i),Y(x[k])]),d=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join("");
+ const grid=[0,top/2,top].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join("");
+ const a=l[0][k],b=l.at(-1)[k],diff=b-a;
+ const kgNote=kgk&&new Set(l.map(x=>x[kgk])).size>1?`<p class="sub">Vægten har skiftet undervejs, så tallene er ikke helt sammenlignelige.</p>`:"";
+ return`<div class="tc"><b>${n}</b> <span class="sub">${diff?(diff>0?"+":"")+diff+" "+unit:"Uændret"} siden ${day(l[0].t)}</span>
+ <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${n}: fra ${a} til ${b} ${unit}" data-l='${JSON.stringify(l.map(lab)).replace(/'/g,"&#39;")}' data-x='${JSON.stringify(pts.map(q=>+q[0].toFixed(1)))}' onpointermove="tip(this,event)" onpointerdown="tip(this,event)" onpointerleave="event.pointerType==='mouse'&&tip(this)">
+ ${grid}<path d="${d}" class="ln"/>${pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4" class="pt"/>`).join("")}
+ <text x="${pts[0][0]}" y="${pts[0][1]-9}" text-anchor="start" class="vl">${a}</text><text x="${pts.at(-1)[0]}" y="${pts.at(-1)[1]-9}" text-anchor="end" class="vl">${b}</text>
+ <text x="${L}" y="${H-5}">${day(t0)}</text><text x="${W-R}" y="${H-5}" text-anchor="end">${day(t1)}</text><line class="cx" y1="${T}" y2="${H-B}" x1="-9" x2="-9"/></svg>
+ <p class="tip sub" aria-live="polite">Tryk på grafen for at se hver måling.</p>${kgNote}
+ <details><summary>Vis tallene</summary><ul class="sub">${l.map(x=>`<li>${lab(x)}</li>`).join("")}</ul></details></div>`};
+function tip(svg,e){const c=svg.querySelector(".cx"),o=svg.parentNode.querySelector(".tip"),xs=JSON.parse(svg.dataset.x),ls=JSON.parse(svg.dataset.l);
+ svg.querySelectorAll(".pt").forEach(p=>p.setAttribute("r",4));
+ if(!e){c.setAttribute("x1",-9);c.setAttribute("x2",-9);return}
+ const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*svg.viewBox.baseVal.width;let i=0;xs.forEach((v,j)=>{if(Math.abs(v-x)<Math.abs(xs[i]-x))i=j});
+ c.setAttribute("x1",xs[i]);c.setAttribute("x2",xs[i]);svg.querySelectorAll(".pt")[i].setAttribute("r",6);o.textContent=ls[i]}
 function progress(){
  const c=week().length,now=new Date();
  const months=[3,2,1,0].map(i=>{const d=new Date(now.getFullYear(),now.getMonth()-i,1);return[d.toLocaleDateString("da-DK",{month:"short"}),S.log.filter(x=>{const y=new Date(x.t);return x.full&&y.getMonth()===d.getMonth()&&y.getFullYear()===d.getFullYear()}).length]});
@@ -173,8 +196,8 @@ function progress(){
  <div class="hero"><div class="ring" style="--p:${Math.min(100,c/S.goal*100)}%"><div>${c}/${S.goal}</div></div><div><b>Denne uge</b><br>${c>=S.goal?"Ugemålet er nået.":"Et skridt ad gangen."}</div></div>
  <div class="row">${[2,3].map(g=>`<button class="${S.goal===g?"on":""}" onclick="S.goal=${g};save();render()">Mål: ${g} om ugen</button>`).join("")}</div>
  <h2>Træninger pr. måned</h2><div class="card" style="display:flex;gap:12px;align-items:flex-end;text-align:center">${months.map(([n,v])=>`<div style="flex:1"><b>${v}</b><div style="height:${4+v/max*70}px;background:var(--acc);border-radius:8px;margin:4px 0"></div><small>${n}</small></div>`).join("")}</div>
- <h2>Styrke</h2><div class="card">${TESTS.map(([k,n])=>`<p>${n}<br><small>${trend(S.tests,k," gange")}</small></p>`).join("")}
- ${WT.map(([k,n])=>`<p>${n}<br><small>${wtrend(k)}</small></p>`).join("")}
+ <h2>Styrke</h2><div class="card">${TESTS.map(([k,n])=>chart(k,n,"gange")).join("")}
+ ${WT.map(([k,n])=>S.tests.some(x=>x["kg_"+k]>0)?chart(k,n,"gange","kg_"+k):"").join("")}
  <details ${due().test?"open":""}><summary>Tag månedens test</summary><p class="sub">Så mange pæne gentagelser du kan på 30 sekunder. Brug samme stol og bord hver gang. Stop ved smerter.</p><button class="go" onclick="half()"><span id="half">Start 30 sek</span></button>${TESTS.map(([k,n])=>`<p><label for="t_${k}">${n}</label></p><input type="number" id="t_${k}" inputmode="numeric" min="0" max="999">`).join("")}<h2>Med vægt (valgfrit)</h2><p class="sub">Vent til teknikken sidder, typisk efter et par uger. Vælg en vægt, du roligt kan løfte mindst 10 gange. 30 sekunder pr. øvelse og pr. arm.</p>${WT.map(([k,n])=>`<p>${n}</p><div class="row"><input type="text" inputmode="decimal" id="kg_${k}" placeholder="kg" aria-label="${n}, kg"><input type="number" inputmode="numeric" id="t_${k}" placeholder="antal" min="0" max="999" aria-label="${n}, antal"></div>`).join("")}<p id="terr" aria-live="polite"></p><button class="big" onclick="saveTest()">Gem test</button></details></div>
  <h2>Smerter</h2><div class="card">${AREAS.map(([k,n])=>`<p>${n}<br><small>${trend(S.pain,k," af 10")}</small></p>`).join("")}<small>Lavere er bedre.</small>
  <details ${due().pain?"open":""}><summary>Registrér denne uge</summary><p class="sub">0 er ingen smerte, 10 er værst tænkelige.</p>${AREAS.map(([k,n])=>`<p><label for="p_${k}">${n}</label></p><select id="p_${k}">${opt}</select>`).join("")}<p id="perr" aria-live="polite"></p><button class="big" onclick="savePain()">Gem</button></details></div>

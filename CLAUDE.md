@@ -24,6 +24,7 @@ En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPho
    - Der er også en siddepause på 3 minutter.
 3. **Træning:** opvarmning, rund timer, pause og knapperne Lettere, Sværere, Spring over og Afslut. Hver øvelse har tre niveauer og et link til en YouTube-søgning.
 4. **Udvikling:** ugemål, niveauskift over tid, træninger pr. måned, månedlig styrketest og en ugentlig score fra 0 til 10 for ryg/nakke, skuldre og knæ.
+   - Hver styrketest har sin egen lille linjegraf (`chart()`), med egen y-akse fra 0. Tryk på grafen viser dato og tal (`tip()`), og "Vis tallene" viser alle målinger som tekst. Grafen kræver mindst to målinger.
 5. **Løb:** en gå/løb-plan i trin (`RUN`).
 6. **Hjælp:** navn, billede, sikkerhedskopi (kopiér og gendan).
 
@@ -70,4 +71,3 @@ Først når hun har brugt appen et stykke tid, og helst ud fra hendes egen feedb
 
 - Faste videoer i stedet for YouTube-søgninger.
 - Påmindelser (kræver en hjemmeskærmsapp på iOS 16.4 eller nyere og en push-tjeneste).
-- En simpel graf over styrketestene.
