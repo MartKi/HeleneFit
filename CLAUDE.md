@@ -14,13 +14,13 @@ En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPho
 | `index.html` | Hele appen: HTML, CSS og JavaScript i én fil. Ingen build, ingen afhængigheder. |
 | `helene.jpg` | Tegningen til velkomstskærmen (1008 × 1792). |
 | `apple-touch-icon.png` | iOS-ikon, 180 × 180, et udsnit af tegningen (ansigt og overkrop). |
-| `avatar.jpg` | Rundt hovedikon ved hilsenen på I dag, 192 × 192, udsnit af tegningen. Et eget billede valgt under Hjælp vises i stedet. Et tryk viser velkomsten. |
+| `avatar.jpg` | Rundt hovedikon ved hilsenen på I dag, 192 × 192, udsnit af tegningen. Et eget billede valgt under Profil vises i stedet. Et tryk viser velkomsten. |
 | `retter.js` | Frokostretterne (`FOOD`). Indlæses før appens script i `index.html`. |
 | `.nojekyll` | Får Pages til at sende filerne ud direkte uden Jekyll. |
 
 ## Funktioner
 
-1. **Velkomstskærm** ved hver start: tegningen, "Kom så, Helene!" og en peptalk fra `LINES` (100 korte linjer). `line()` trækker dem i blandet rækkefølge uden gentagelser, til alle er vist, og gemmer den resterende rækkefølge i `localStorage` under `tr_citat`. Den forsvinder efter 3,5 sekunder eller ved et tryk. Et billede valgt under Hjælp vises i stedet for `helene.jpg`. Mangler begge, vises et stort forbogstav.
+1. **Velkomstskærm** ved hver start: tegningen, "Kom så, Helene!" og en peptalk fra `LINES` (100 korte linjer). `line()` trækker dem i blandet rækkefølge uden gentagelser, til alle er vist, og gemmer den resterende rækkefølge i `localStorage` under `tr_citat`. Den forsvinder efter 3,5 sekunder eller ved et tryk. Et billede valgt under Profil vises i stedet for `helene.jpg`. Mangler begge, vises et stort forbogstav.
 2. **I dag:** foreslår næste program i rækken A, B, C og varighed på 10, 15 eller 22 minutter.
    - A: Ben og knæ. B: Ryg, nakke og skuldre. C: Hele kroppen.
    - **På arbejdet:** 4 korte pauser i kontortøj uden gulv og udstyr (`PAUSE`: navn, undertekst, øvelser, sekunder): nakke og skuldre, ryg, lynpause og op og stå. Pauserne tæller ikke i ugemålet. `S` er den gamle siddepause, så gamle logs stadig passer.
@@ -31,7 +31,7 @@ En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPho
 5. **Sjip:** 8 trin med intervaller (`JUMP`: runder, sekunder sjip, sekunder pause, hvordan), fra 6 × 20 sekunder til 3 × 3 minutter. Intervaltimer med 90 sekunders opvarmning, bip de sidste 3 sekunder af hvert interval og skærmen holdt tændt (`jstart()`, `jtoggle()`, `jnext()`). En sjipning gemmes i `S.jlog`, når mindst halvdelen af runderne er gennemført. "Let" to gange i træk rykker hende et trin op, og "Hårdt" på en ufærdig sjipning rykker et trin ned. Fanen minder om en hviledag, hvis hun sjippede i går.
    - **Løb** er skjult: fjernet fra menuen i `render()`, men koden og `S.run` er bevaret. Sæt `["run","Løb"]` ind i menuen igen for at vise den.
 6. **Frokost:** 57 sunde retter, der kan laves på forhånd, med ingredienser, fremgangsmåde, holdbarhed og en kort guide til opbevaring. Filtre (`FCAT`) for kylling og kalkun, kød, fisk, vegetar, kan fryses og højst 20 minutter. Knappen "Foreslå en ret" (`fpick()`) åbner en tilfældig ret inden for det valgte filter. Hjertet ved hver ret (`ffav()`) gemmer den som favorit i `S.fav` (retternes navne). Favoritter står øverst og har deres eget filter.
-7. **Hjælp:** tre sammenfoldede sektioner: Sikkerhed (`#sik`, smerteregel og hvornår man skal tale med en læge), Profil (`#prof`, navn og billede) og Sikkerhedskopi (`#bkd`, kopiér og gendan).
+7. **Profil** (view `help`, fanen hed før Hjælp): tre sammenfoldede sektioner: Sikkerhed (`#sik`, smerteregel og hvornår man skal tale med en læge), Navn og billede (`#prof`) og Sikkerhedskopi (`#bkd`, kopiér og gendan).
    - **Sikkerhedskopi:** "Gem sikkerhedskopi" (`backup()`) deler en fil, `traening-ÅÅÅÅ-MM-DD.json`, via iPhones delemenu, så den kan gemmes i iCloud Drive. Uden fildeling hentes filen i stedet. "Gendan fra fil" (`restoreFile()`) spørger først og bruger `restore(txt)`. Tidspunktet for sidste kopi ligger i `localStorage` under `tr_kopi`. I dag viser "Tid til en sikkerhedskopi" (`bkDue()`), når der er gået 30 dage siden sidste kopi, eller 14 dage siden første træning, hvis der aldrig er taget en. Appen beder om beskyttet lager med `navigator.storage.persist()`.
 
 En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemført. Hver gennemført øvelse gemmes med det samme.
