@@ -32,6 +32,7 @@ En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPho
    - **Løb** er skjult: fjernet fra menuen i `render()`, men koden og `S.run` er bevaret. Sæt `["run","Løb"]` ind i menuen igen for at vise den.
 6. **Frokost:** 57 sunde retter, der kan laves på forhånd, med ingredienser, fremgangsmåde, holdbarhed og en kort guide til opbevaring. Filtre (`FCAT`) for kylling og kalkun, kød, fisk, vegetar, kan fryses og højst 20 minutter. Knappen "Foreslå en ret" (`fpick()`) åbner en tilfældig ret inden for det valgte filter. Hjertet ved hver ret (`ffav()`) gemmer den som favorit i `S.fav` (retternes navne). Favoritter står øverst og har deres eget filter.
 7. **Hjælp:** tre sammenfoldede sektioner: Sikkerhed (`#sik`, smerteregel og hvornår man skal tale med en læge), Profil (`#prof`, navn og billede) og Sikkerhedskopi (`#bkd`, kopiér og gendan).
+   - **Sikkerhedskopi:** "Gem sikkerhedskopi" (`backup()`) deler en fil, `traening-ÅÅÅÅ-MM-DD.json`, via iPhones delemenu, så den kan gemmes i iCloud Drive. Uden fildeling hentes filen i stedet. "Gendan fra fil" (`restoreFile()`) spørger først og bruger `restore(txt)`. Tidspunktet for sidste kopi ligger i `localStorage` under `tr_kopi`. I dag viser "Tid til en sikkerhedskopi" (`bkDue()`), når der er gået 30 dage siden sidste kopi, eller 14 dage siden første træning, hvis der aldrig er taget en. Appen beder om beskyttet lager med `navigator.storage.persist()`.
 
 En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemført. Hver gennemført øvelse gemmes med det samme.
 
@@ -45,7 +46,7 @@ En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemf�
 - `FOOD` i `retter.js`: frokostretterne som objekter `{n, c, p, t, h, f, i, s, tip}` (navn, kategori `kylling`/`kod`/`fisk`/`veg`, portioner, minutter, holdbarhed, kan fryses, ingredienser, trin, tip). Hold holdbarheden forsigtig: kød og kylling 2 til 3 dage, fisk og æg 1 til 2 dage, vegetar 3 dage. Navnene skal være unikke.
 - `S`: al tilstand, gemt som JSON i `localStorage` under nøglen `traening1`:
   `{log, lvl, goal, run, hist, tests, pain, fav, jump, jlog, efav}`. `restore()` bygger `S` op felt for felt, så nye felter skal også med der.
-- `tr_navn`, `tr_billede` og `tr_citat` ligger i `localStorage` for sig.
+- `tr_navn`, `tr_billede`, `tr_citat` og `tr_kopi` ligger i `localStorage` for sig.
 - `render()` tegner den aktuelle `view` (`home`, `week`, `jump`, `food`, `help`, og den skjulte `run`) i `<main id="m">`. Træningen styres af `W` og `timer`.
 
 **Data:** Alt ligger kun på hendes telefon. Skift aldrig `KEY` eller strukturen i `S` uden en migrering, ellers mister hun sin historik. Nye felter skal have en standardværdi i `S`, så gamle data stadig kan indlæses. Adressen må ikke skifte, for `localStorage` er knyttet til den.

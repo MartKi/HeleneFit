@@ -34,7 +34,7 @@ button:active{transform:scale(.97)}button:disabled{opacity:.4}
 .timer{width:220px;height:220px;margin:18px auto}.timer>div{width:196px;height:196px;background:var(--bg)}
 small,.sub{color:var(--sub);font-size:14px}a{color:var(--acc)}.clock{font-size:68px;font-variant-numeric:tabular-nums}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -4px 20px rgba(0,0,0,.07)}
-nav button{flex:1;padding:8px 0;font-size:13px;border:0;background:none;color:var(--sub)}nav button.on{border:0;background:var(--bg);color:var(--acc);font-weight:600}
+nav button{flex:1;min-width:0;padding:10px 0;font-size:min(14px,3.85vw);font-weight:600;letter-spacing:-.1px;border:0;background:none;color:var(--text);opacity:.82}nav button.on{border:0;background:var(--bg);color:var(--acc);font-weight:700;opacity:1}
 textarea,select,input[type=number],input[type=text]{width:100%;font:16px -apple-system,system-ui,sans-serif;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px}
 #splash{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9;margin:0;padding:0;color:#fff;background:#12a9d6;display:block;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html.sp,html.sp body{background:#16b3c9}html.sp body::before{display:none}
@@ -90,7 +90,8 @@ const RUN=["Gå rask i 30 minutter","8 x (1 min løb, 2 min gang)","8 x (2 min l
 const KEY="traening1";
 let S={log:[],lvl:{},goal:2,run:0,hist:[],tests:[],pain:[],fav:[],jump:0,jlog:[],efav:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
-let saved=true;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){saved=false}};
+let saved=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){saved=false}};
 const $=id=>document.getElementById(id),m=$("m");
 let view="home",rounds=2,W=null,timer=null;
 const monday=d=>{d=new Date(d);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return +d};
@@ -120,6 +121,7 @@ function render(){
  if(view==="home"){const n=next(),c=week().length,h=new Date().getHours(),hi=h<10?"Godmorgen":h<18?"Hej":"Godaften";
   m.innerHTML=`<div class="hi"><div><p class="sub">${new Date().toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long"})}</p><h1>${hi}${NAME?", "+esc(NAME):""}</h1></div><img class="av" src="${PIC.startsWith("data:image/")?esc(PIC):"avatar.jpg"}" alt="" aria-hidden="true" onclick="splash()" onerror="this.remove()"></div>
   <div class="hero"><div class="ring" style="--p:${Math.min(100,c/S.goal*100)}%"><div>${c}/${S.goal}</div></div><div><b>Din uge</b><br>${c>=S.goal?"Ugemålet er nået. Flot!":c?"Godt i gang. Bliv ved.":"Den første træning venter."}</div></div>
+  ${bkDue()?`<button class="big" onclick="backup()"><b>Tid til en sikkerhedskopi</b><br><small>Gem dine data i iCloud Drive. Tager 1 minut</small></button>`:""}
   ${S.log.length&&(due().pain||due().test)?`<button class="big" onclick="go('week')"><b>${due().test?"Tid til en styrketest":"Hvordan har kroppen det?"}</b><br><small>Tager 2 minutter</small></button>`:""}
   <h2>Hvor lang tid har du?</h2><div class="row">${[[1,"10 min"],[2,"15 min"],[3,"22 min"]].map(([r,t])=>`<button class="${rounds===r?"on":""}" onclick="rounds=${r};render()">${t}</button>`).join("")}</div>
   <h2>Vælg program</h2>${Object.entries(P).map(([k,p])=>`<button class="big prog ${k===n?"on":""}" onclick="start('${k}')"><span class="ico">${k}</span><span><b>${p[0]}</b><br><small>${k===n?"Forslag til i dag":"Tryk for at starte"}</small></span></button>`).join("")}
@@ -136,13 +138,27 @@ function render(){
  else{m.innerHTML=`<h1>Hjælp</h1><details class="card" id="sik"><summary>Sikkerhed</summary><p><b>Smerteregel (tommelfingerregel)</b><br>Let ømhed er normalt. Stop ved skarp smerte, hævelse eller smerte, der stadig er værre næste dag. Vælg en lettere version næste gang.</p><p><b>Tal med en læge først</b><br>Har du smerter i forvejen, hjertesygdom eller forhøjet blodtryk, er du gravid eller bliver du svimmel, så tal med en læge først. Får du brystsmerter eller unormal åndenød, så stop og ring 112.</p></details>
   <details class="card" id="prof"><summary>Profil</summary><p><label for="nm">Dit navn</label></p><input type="text" id="nm" value="${esc(NAME)}" maxlength="30" oninput="setName(this.value)">
   <p><label for="pf">Billede til velkomstskærmen</label></p><input type="file" id="pf" accept="image/*" onchange="setPic(this.files[0])"><p id="pmsg" aria-live="polite"></p><div class="row"><button onclick="splash()">Vis velkomst</button><button onclick="PIC='';put('tr_billede','');splash()">Brug standardbilledet</button></div></details>
-  <details class="card" id="bkd"><summary>Sikkerhedskopi</summary><p class="sub">Dine data ligger kun på denne telefon. Kopiér teksten og gem den et sikkert sted, fx i Noter.</p><textarea id="bk" rows="4" aria-label="Sikkerhedskopi">${JSON.stringify(S).replace(/</g,"&lt;")}</textarea>
+  <details class="card" id="bkd"><summary>Sikkerhedskopi</summary><p class="sub">Dine data ligger kun på denne telefon. Gem en kopi i iCloud Drive en gang om måneden.${lastBk()?" Sidst gemt "+new Date(lastBk()).toLocaleDateString("da-DK",{day:"numeric",month:"long",year:"numeric"})+".":""}</p>
+  <button class="go" onclick="backup()">Gem sikkerhedskopi</button>
+  <p class="sub">Vælg <b>Gem i Arkiver</b> og en mappe i iCloud Drive.</p>
+  <p><label for="bkf"><b>Gendan fra fil</b></label></p><input type="file" id="bkf" accept=".json,application/json,text/plain" onchange="restoreFile(this)">
+  <p><b>Eller som tekst</b></p><textarea id="bk" rows="4" aria-label="Sikkerhedskopi">${JSON.stringify(S).replace(/</g,"&lt;")}</textarea>
   <div class="row"><button onclick="copy()">Kopiér</button><button onclick="restore()">Gendan fra feltet</button></div><p id="msg" aria-live="polite"></p></details>`;}
 }
-function copy(){const b=$("bk");b.select();navigator.clipboard.writeText(b.value).then(()=>$("msg").textContent="Kopieret. Gem teksten i Noter.").catch(()=>$("msg").textContent="Hold fingeren på teksten og vælg Kopiér.")}
-function restore(){try{const d=JSON.parse($("bk").value);if(!Array.isArray(d.log))throw 0;const num=(v,hi)=>Math.min(hi,Math.max(0,Math.round(+v)||0)),list=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==="number");
+const lastBk=()=>+localStorage.getItem("tr_kopi")||0;
+const bkDue=()=>{if(S.log.length<2)return false;const l=lastBk(),first=Math.min(...S.log.map(x=>x.t));return l?Date.now()-l>30*864e5:Date.now()-first>14*864e5};
+function bkDone(t,re){try{localStorage.setItem("tr_kopi",String(Date.now()))}catch(e){}if(re){render();const b=$("bkd");if(b)b.open=true}const m=$("msg");if(m)m.textContent=t}
+async function backup(){const txt=JSON.stringify(S),d=new Date(),n=`traening-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.json`;
+ try{const f=new File([txt],n,{type:"application/json"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Sikkerhedskopi af Min træning"});bkDone("Sikkerhedskopien er gemt.",1);return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);bkDone("Filen er hentet. Gem den et sikkert sted.",1)}
+ catch(e){if(e&&e.name==="AbortError")return;go("help");const b=$("bkd");if(b)b.open=true;$("msg").textContent="Deling virker ikke her. Kopiér teksten i stedet."}}
+function restoreFile(inp){const f=inp.files&&inp.files[0];if(!f)return;if(f.size>2e6){$("msg").textContent="Filen er for stor til at være en sikkerhedskopi.";inp.value="";return}
+ const r=new FileReader();r.onload=()=>{if(confirm("Gendan fra filen? Det erstatter de data, der er på telefonen nu.")&&restore(String(r.result))){render();const b=$("bkd");if(b)b.open=true;$("msg").textContent="Gendannet fra filen."}inp.value=""};r.onerror=()=>{$("msg").textContent="Filen kunne ikke læses.";inp.value=""};r.readAsText(f)}
+function copy(){const b=$("bk");b.select();navigator.clipboard.writeText(b.value).then(()=>bkDone("Kopieret. Gem teksten i Noter.")).catch(()=>$("msg").textContent="Hold fingeren på teksten og vælg Kopiér.")}
+function restore(txt){try{const d=JSON.parse(txt??$("bk").value);if(!Array.isArray(d.log))throw 0;const num=(v,hi)=>Math.min(hi,Math.max(0,Math.round(+v)||0)),list=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==="number");
  S={log:list(d.log).map(x=>({t:x.t,p:String(x.p).slice(0,1),full:!!x.full,feel:["Let","Passende","Hårdt"].includes(x.feel)?x.feel:"",...(x.of?{n:num(x.n,99),of:num(x.of,99)}:{})})),lvl:Object.fromEntries(Object.entries(Object(d.lvl)).filter(([k])=>E[k]).map(([k,v])=>[k,num(v,2)])),goal:d.goal===3?3:2,run:num(d.run,6),
- hist:list(d.hist).filter(x=>E[x.k]).map(x=>({t:x.t,k:x.k,from:num(x.from,2),l:num(x.l,2)})),tests:list(d.tests).map(x=>({t:x.t,chair:num(x.chair,999),push:num(x.push,999),...Object.fromEntries(["goblet","row"].filter(k=>+x["kg_"+k]>0).flatMap(k=>[[k,num(x[k],999)],["kg_"+k,Math.min(60,+x["kg_"+k])]]))})),pain:list(d.pain).map(x=>({t:x.t,ryg:num(x.ryg,10),skulder:num(x.skulder,10),knae:num(x.knae,10)})),fav:(Array.isArray(d.fav)?d.fav:[]).filter(x=>typeof x==="string").map(x=>x.slice(0,80)).slice(0,200),jump:num(d.jump,JUMP.length-1),efav:(Array.isArray(d.efav)?d.efav:[]).filter(k=>E[k]&&!WARM.includes(k)),jlog:list(d.jlog).map(x=>({t:x.t,s:num(x.s,JUMP.length-1),feel:["Let","Passende","Hårdt"].includes(x.feel)?x.feel:""}))};save();$("msg").textContent="Gendannet."}catch(e){$("msg").textContent="Teksten kunne ikke læses. Indsæt hele kopien."}}
+ hist:list(d.hist).filter(x=>E[x.k]).map(x=>({t:x.t,k:x.k,from:num(x.from,2),l:num(x.l,2)})),tests:list(d.tests).map(x=>({t:x.t,chair:num(x.chair,999),push:num(x.push,999),...Object.fromEntries(["goblet","row"].filter(k=>+x["kg_"+k]>0).flatMap(k=>[[k,num(x[k],999)],["kg_"+k,Math.min(60,+x["kg_"+k])]]))})),pain:list(d.pain).map(x=>({t:x.t,ryg:num(x.ryg,10),skulder:num(x.skulder,10),knae:num(x.knae,10)})),fav:(Array.isArray(d.fav)?d.fav:[]).filter(x=>typeof x==="string").map(x=>x.slice(0,80)).slice(0,200),jump:num(d.jump,JUMP.length-1),efav:(Array.isArray(d.efav)?d.efav:[]).filter(k=>E[k]&&!WARM.includes(k)),jlog:list(d.jlog).map(x=>({t:x.t,s:num(x.s,JUMP.length-1),feel:["Let","Passende","Hårdt"].includes(x.feel)?x.feel:""}))};save();$("msg").textContent="Gendannet.";return true}catch(e){$("msg").textContent=txt?"Filen kunne ikke læses. Vælg en sikkerhedskopi fra appen.":"Teksten kunne ikke læses. Indsæt hele kopien.";return false}}
 const WARM=["march","skul","hofte"];
 const PAUSE={S:["Nakke og skuldre","3 minutter ved skrivebordet",["hage","nakke","skul","blade"],40],R:["Ryg","3 minutter med en stol",["katko","drej","ekst","dor"],40],K:["Lynpause","2 minutter, også i en travl dag",["skul","hage","drej"],35],B:["Op og stå","3 minutter for ben og ryg",["stol","march","dor","engel"],40]};
 const MID=["march","skul","hofte","nakke","blade","drej","ekst","katko","dor"];
