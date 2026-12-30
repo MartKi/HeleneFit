@@ -30,7 +30,7 @@ button:active{transform:scale(.97)}button:disabled{opacity:.4}
 .timer{width:220px;height:220px;margin:18px auto}.timer>div{width:196px;height:196px;background:var(--bg)}
 small,.sub{color:var(--sub);font-size:14px}a{color:var(--acc)}.clock{font-size:68px;font-variant-numeric:tabular-nums}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -4px 20px rgba(0,0,0,.07)}
-nav button{flex:1;padding:8px 0;font-size:13px;border:0;background:none;color:var(--sub)}nav button.on{border:0;background:var(--bg);color:var(--acc);font-weight:600}
+nav button{flex:1;padding:8px 2px;font-size:14px;border:0;background:none;color:var(--sub)}nav button.on{border:0;background:var(--bg);color:var(--acc);font-weight:600}
 textarea,select,input[type=number],input[type=text]{width:100%;font:16px -apple-system,system-ui,sans-serif;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px}
 #splash{position:fixed;inset:0;z-index:9;border:0;border-radius:0;width:100%;height:100%;padding:0;color:#fff;background:#12a9d6;display:block;overflow:hidden}
 #splash:active{transform:none}#splash[hidden]{display:none}
@@ -98,7 +98,7 @@ function setPic(f){if(!f)return;const img=new Image(),u=new FileReader();
  const fail=()=>$("pmsg").textContent="Billedet kunne ikke gemmes. Prøv et andet.";
  u.onload=()=>{img.onload=()=>{const c=document.createElement("canvas"),z=Math.min(1,1400/Math.max(img.width,img.height));c.width=Math.round(img.width*z);c.height=Math.round(img.height*z);c.getContext("2d").drawImage(img,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",.85);if(put("tr_billede",d)){PIC=d;splash()}else fail()};img.onerror=fail;img.src=u.result};u.onerror=fail;u.readAsDataURL(f)}
 function render(){
- $("n").innerHTML=[["home","I dag"],["week","Udvikling"],["run","Løb"],["food","Frokost"],["help","Hjælp"]].map(([v,t])=>`<button class="${view===v?"on":""}" onclick="go('${v}')">${t}</button>`).join("");
+ $("n").innerHTML=[["home","I dag"],["week","Udvikling"],["food","Frokost"],["help","Hjælp"]].map(([v,t])=>`<button class="${view===v?"on":""}" onclick="go('${v}')">${t}</button>`).join("");
  if(view==="home"){const n=next(),c=week().length,h=new Date().getHours(),hi=h<10?"Godmorgen":h<18?"Hej":"Godaften";
   m.innerHTML=`<p class="sub">${new Date().toLocaleDateString("da-DK",{weekday:"long",day:"numeric",month:"long"})}</p><h1>${hi}${NAME?", "+esc(NAME):""}</h1>
   <div class="hero"><div class="ring" style="--p:${Math.min(100,c/S.goal*100)}%"><div>${c}/${S.goal}</div></div><div><b>Din uge</b><br>${c>=S.goal?"Ugemålet er nået. Flot!":c?"Godt i gang. Bliv ved.":"Den første træning venter."}</div></div>
