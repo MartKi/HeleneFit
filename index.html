@@ -7,11 +7,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Træning">
+<meta name="theme-color" content="#d1207f">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>
-:root{--bg:#f4efe8;--card:#fffdf9;--text:#1f2a27;--sub:#66706b;--line:#e8e0d4;--acc:#1c6b5a;--acc2:#0f4238;--on:#fff;--warm:#e58b62;--sh:0 6px 20px rgba(60,45,25,.08)}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1413;--card:#19201e;--text:#f0f2ee;--sub:#a2ada8;--line:#2a3431;--acc:#66cbb0;--acc2:#2f7d6b;--on:#08201a;--warm:#f0a07a;--sh:0 6px 20px rgba(0,0,0,.35)}}
+:root{--bg:#f2f7fb;--card:#fff;--text:#1d1630;--sub:#625c74;--line:#e2e4ef;--acc:#d1207f;--acc2:#6a2c9e;--on:#fff;--warm:#ffc20e;--cyan:#0b86c0;--sh:0 6px 20px rgba(40,30,90,.09)}
+@media(prefers-color-scheme:dark){:root{--bg:#120f22;--card:#1d1933;--text:#f3f1fa;--sub:#aaa5c0;--line:#2e2947;--acc:#e0338e;--acc2:#7b3cc4;--on:#fff;--warm:#ffd23a;--cyan:#1f9fd8;--sh:0 6px 20px rgba(0,0,0,.4)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 -apple-system,system-ui,sans-serif}
 main{max-width:480px;margin:auto;padding:24px 18px 110px;animation:up .35s ease}
 h1,h2,.clock,.sname{font-family:ui-serif,"New York",Georgia,serif;letter-spacing:-.01em}h1{font-size:30px;line-height:1.2;margin:4px 0 14px}h2{font-size:19px;margin:26px 0 8px}p{margin:6px 0}
@@ -22,10 +23,10 @@ button:active{transform:scale(.97)}button:disabled{opacity:.4}
 .prog{display:flex;align-items:center;gap:14px}.ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--acc);color:var(--on);font:600 20px ui-serif,Georgia,serif}
 .go{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;font-weight:600;text-align:center;width:100%;min-height:58px;box-shadow:var(--sh)}
 .on{border:2px solid var(--acc)}.row{display:flex;gap:10px;margin:10px 0}.row>*{flex:1}
-.hero{display:flex;align-items:center;gap:16px;border-radius:24px;padding:18px;color:#fff;background:linear-gradient(135deg,#1c6b5a,#0f4238);box-shadow:var(--sh)}
+.hero{display:flex;align-items:center;gap:16px;border-radius:24px;padding:18px;color:#fff;background:linear-gradient(135deg,#d1207f,#6a2c9e);box-shadow:var(--sh)}
 .ring{flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--warm) var(--p),rgba(128,128,128,.25) 0)}
 .ring>div{border-radius:50%;display:grid;place-items:center}
-.hero .ring{width:74px;height:74px}.hero .ring>div{width:60px;height:60px;background:#155446;font-weight:600}
+.hero .ring{width:74px;height:74px}.hero .ring>div{width:60px;height:60px;background:#8a2690;font-weight:600}
 .timer{width:220px;height:220px;margin:18px auto}.timer>div{width:196px;height:196px;background:var(--bg)}
 small,.sub{color:var(--sub);font-size:14px}a{color:var(--acc)}.clock{font-size:68px;font-variant-numeric:tabular-nums}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -4px 20px rgba(0,0,0,.07)}
@@ -33,7 +34,7 @@ nav button{flex:1;padding:8px 2px;font-size:14px;border:0;background:none;color:
 textarea,select,input[type=number],input[type=text]{width:100%;font:16px -apple-system,system-ui,sans-serif;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px}
 #splash{position:fixed;inset:0;z-index:9;border:0;border-radius:0;width:100%;height:100%;padding:0;color:#fff;background:#12a9d6;display:block;overflow:hidden}
 #splash:active{transform:none}#splash[hidden]{display:none}
-.mono{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:30vh;font-size:min(60vw,320px);font-weight:800;line-height:1;color:rgba(255,255,255,.9);background:radial-gradient(circle at 30% 20%,#ffb36b,#ff6f61 45%,#12a9d6);animation:pop .6s ease-out}
+.mono{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:30vh;font-size:min(60vw,320px);font-weight:800;line-height:1;color:rgba(255,255,255,.9);background:radial-gradient(circle at 30% 20%,#ffe23a,#ec2f8c 45%,#1fb6e0);animation:pop .6s ease-out}
 .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:pop .6s ease-out}
 .cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:90px 20px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.82) 55%)}
 .cap small{color:#ddd}.sname{font-size:36px;animation:up .6s .2s both}
@@ -98,7 +99,7 @@ function render(){
   ${S.log.length&&(due().pain||due().test)?`<button class="big" onclick="go('week')"><b>${due().test?"Tid til en styrketest":"Hvordan har kroppen det?"}</b><br><small>Tager 2 minutter</small></button>`:""}
   <h2>Hvor lang tid har du?</h2><div class="row">${[[1,"10 min"],[2,"15 min"],[3,"22 min"]].map(([r,t])=>`<button class="${rounds===r?"on":""}" onclick="rounds=${r};render()">${t}</button>`).join("")}</div>
   <h2>Vælg program</h2>${Object.entries(P).map(([k,p])=>`<button class="big prog ${k===n?"on":""}" onclick="start('${k}')"><span class="ico">${k}</span><span><b>${p[0]}</b><br><small>${k===n?"Forslag til i dag":"Tryk for at starte"}</small></span></button>`).join("")}
-  <h2>Siddet længe?</h2><button class="big prog" onclick="start('S')"><span class="ico" style="background:var(--warm)">3</span><span><b>Pause på 3 minutter</b><br><small>Nakke, skuldre og ben</small></span></button>`;}
+  <h2>Siddet længe?</h2><button class="big prog" onclick="start('S')"><span class="ico" style="background:var(--cyan)">3</span><span><b>Pause på 3 minutter</b><br><small>Nakke, skuldre og ben</small></span></button>`;}
  else if(view==="week")progress();
  else if(view==="run"){
   m.innerHTML=`<h1>Klar til løb</h1><p>Start først, når du har trænet styrke nogle uger og kan gå rask i 30 minutter uden ondt. Løb højst hver anden dag. Gentag et trin, så længe du har brug for det.</p>
