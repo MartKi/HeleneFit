@@ -22,7 +22,7 @@ En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPho
 1. **Velkomstskærm** ved hver start: tegningen, "Kom så, Helene!" og en tilfældig peptalk (`LINES`). Den forsvinder efter 3,5 sekunder eller ved et tryk. Et billede valgt under Hjælp vises i stedet for `helene.jpg`. Mangler begge, vises et stort forbogstav.
 2. **I dag:** foreslår næste program i rækken A, B, C og varighed på 10, 15 eller 22 minutter.
    - A: Ben og knæ. B: Ryg, nakke og skuldre. C: Hele kroppen.
-   - Der er også en siddepause på 3 minutter.
+   - **På arbejdet:** 4 korte pauser i kontortøj uden gulv og udstyr (`PAUSE`: navn, undertekst, øvelser, sekunder): nakke og skuldre, ryg, lynpause og op og stå. Pauserne tæller ikke i ugemålet. `S` er den gamle siddepause, så gamle logs stadig passer.
 3. **Træning:** opvarmning, rund timer, pause og knapperne Lettere, Sværere, Spring over og Afslut. Hver øvelse har tre niveauer og et link til en fast YouTube-video (`V`). Mangler en video, bruges en YouTube-søgning.
    - Hjertet ved en øvelse (`efav()`, ikke ved opvarmning) gemmer den i `S.efav` (øvelsesnøgler). Med mindst 3 favoritter vises programmet "Mine favoritter" (`F`) under I dag, og "Dine favoritøvelser" viser listen med videoer. `F` tæller i ugemålet, men indgår ikke i rækken A, B, C (`next()`). Navne på programmer hentes via `pname()`.
 4. **Udvikling:** ugemål, niveauskift over tid, træninger pr. måned, månedlig styrketest og en ugentlig score fra 0 til 10 for ryg/nakke, skuldre og knæ.
@@ -38,6 +38,7 @@ En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemf�
 
 - `E`: øvelserne. Hver nøgle har `[navne for let/normal/svær, tip, YouTube-søgeord]`.
 - `P`: de tre programmer og deres øvelser.
+- `MID`: øvelser, der starter på det normale niveau i stedet for det lette (opvarmning og stræk). `lv(k)` giver det aktuelle niveau for en øvelse.
 - `RUN`: trinene i løbeplanen.
 - `V`: fast video pr. øvelse, `[YouTube-id, kanal]`. Videoerne er valgt ud fra titel og kanal, ikke set igennem. Tjek en video, før du skifter den ud.
 - `FOOD` i `retter.js`: frokostretterne som objekter `{n, c, p, t, h, f, i, s, tip}` (navn, kategori `kylling`/`kod`/`fisk`/`veg`, portioner, minutter, holdbarhed, kan fryses, ingredienser, trin, tip). Hold holdbarheden forsigtig: kød og kylling 2 til 3 dage, fisk og æg 1 til 2 dage, vegetar 3 dage. Navnene skal være unikke.
