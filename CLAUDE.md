@@ -22,11 +22,12 @@ En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPho
 2. **I dag:** foreslår næste program i rækken A, B, C og varighed på 10, 15 eller 22 minutter.
    - A: Ben og knæ. B: Ryg, nakke og skuldre. C: Hele kroppen.
    - Der er også en siddepause på 3 minutter.
-3. **Træning:** opvarmning, rund timer, pause og knapperne Lettere, Sværere, Spring over og Afslut. Hver øvelse har tre niveauer og et link til en YouTube-søgning.
+3. **Træning:** opvarmning, rund timer, pause og knapperne Lettere, Sværere, Spring over og Afslut. Hver øvelse har tre niveauer og et link til en fast YouTube-video (`V`). Mangler en video, bruges en YouTube-søgning.
 4. **Udvikling:** ugemål, niveauskift over tid, træninger pr. måned, månedlig styrketest og en ugentlig score fra 0 til 10 for ryg/nakke, skuldre og knæ.
    - Hver styrketest har sin egen lille linjegraf (`chart()`), med egen y-akse fra 0. Tryk på grafen viser dato og tal (`tip()`), og "Vis tallene" viser alle målinger som tekst. Grafen kræver mindst to målinger.
 5. **Løb:** en gå/løb-plan i trin (`RUN`).
-6. **Hjælp:** navn, billede, sikkerhedskopi (kopiér og gendan).
+6. **Frokost:** 8 sunde retter, der kan laves på forhånd (`FOOD`), med ingredienser, fremgangsmåde, holdbarhed og en kort guide til opbevaring.
+7. **Hjælp:** navn, billede, sikkerhedskopi (kopiér og gendan).
 
 En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemført. Hver gennemført øvelse gemmes med det samme.
 
@@ -35,10 +36,12 @@ En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemf�
 - `E`: øvelserne. Hver nøgle har `[navne for let/normal/svær, tip, YouTube-søgeord]`.
 - `P`: de tre programmer og deres øvelser.
 - `RUN`: trinene i løbeplanen.
+- `V`: fast video pr. øvelse, `[YouTube-id, kanal]`. Videoerne er valgt ud fra titel og kanal, ikke set igennem. Tjek en video, før du skifter den ud.
+- `FOOD`: frokostretterne, `[navn, portioner, tid, holdbarhed, kan fryses, ingredienser, trin, tip]`. Hold holdbarheden forsigtig: kød 2 til 3 dage, fisk og æg 1 til 2 dage.
 - `S`: al tilstand, gemt som JSON i `localStorage` under nøglen `traening1`:
   `{log, lvl, goal, run, hist, tests, pain}`.
 - `tr_navn` og `tr_billede` ligger i `localStorage` for sig.
-- `render()` tegner den aktuelle `view` (`home`, `week`, `run`, `help`) i `<main id="m">`. Træningen styres af `W` og `timer`.
+- `render()` tegner den aktuelle `view` (`home`, `week`, `run`, `food`, `help`) i `<main id="m">`. Træningen styres af `W` og `timer`.
 
 **Data:** Alt ligger kun på hendes telefon. Skift aldrig `KEY` eller strukturen i `S` uden en migrering, ellers mister hun sin historik. Nye felter skal have en standardværdi i `S`, så gamle data stadig kan indlæses. Adressen må ikke skifte, for `localStorage` er knyttet til den.
 
@@ -69,5 +72,4 @@ En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemf�
 
 Først når hun har brugt appen et stykke tid, og helst ud fra hendes egen feedback:
 
-- Faste videoer i stedet for YouTube-søgninger.
 - Påmindelser (kræver en hjemmeskærmsapp på iOS 16.4 eller nyere og en push-tjeneste).
