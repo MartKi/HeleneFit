@@ -24,6 +24,7 @@ En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPho
    - A: Ben og knæ. B: Ryg, nakke og skuldre. C: Hele kroppen.
    - Der er også en siddepause på 3 minutter.
 3. **Træning:** opvarmning, rund timer, pause og knapperne Lettere, Sværere, Spring over og Afslut. Hver øvelse har tre niveauer og et link til en fast YouTube-video (`V`). Mangler en video, bruges en YouTube-søgning.
+   - Hjertet ved en øvelse (`efav()`, ikke ved opvarmning) gemmer den i `S.efav` (øvelsesnøgler). Med mindst 3 favoritter vises programmet "Mine favoritter" (`F`) under I dag, og "Dine favoritøvelser" viser listen med videoer. `F` tæller i ugemålet, men indgår ikke i rækken A, B, C (`next()`). Navne på programmer hentes via `pname()`.
 4. **Udvikling:** ugemål, niveauskift over tid, træninger pr. måned, månedlig styrketest og en ugentlig score fra 0 til 10 for ryg/nakke, skuldre og knæ.
    - Hver styrketest har sin egen lille linjegraf (`chart()`), med egen y-akse fra 0. Tryk på grafen viser dato og tal (`tip()`), og "Vis tallene" viser alle målinger som tekst. Grafen kræver mindst to målinger.
 5. **Sjip:** 8 trin med intervaller (`JUMP`: runder, sekunder sjip, sekunder pause, hvordan), fra 6 × 20 sekunder til 3 × 3 minutter. Intervaltimer med 90 sekunders opvarmning, bip de sidste 3 sekunder af hvert interval og skærmen holdt tændt (`jstart()`, `jtoggle()`, `jnext()`). En sjipning gemmes i `S.jlog`, når mindst halvdelen af runderne er gennemført. "Let" to gange i træk rykker hende et trin op, og "Hårdt" på en ufærdig sjipning rykker et trin ned. Fanen minder om en hviledag, hvis hun sjippede i går.
@@ -41,7 +42,7 @@ En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemf�
 - `V`: fast video pr. øvelse, `[YouTube-id, kanal]`. Videoerne er valgt ud fra titel og kanal, ikke set igennem. Tjek en video, før du skifter den ud.
 - `FOOD` i `retter.js`: frokostretterne som objekter `{n, c, p, t, h, f, i, s, tip}` (navn, kategori `kylling`/`kod`/`fisk`/`veg`, portioner, minutter, holdbarhed, kan fryses, ingredienser, trin, tip). Hold holdbarheden forsigtig: kød og kylling 2 til 3 dage, fisk og æg 1 til 2 dage, vegetar 3 dage. Navnene skal være unikke.
 - `S`: al tilstand, gemt som JSON i `localStorage` under nøglen `traening1`:
-  `{log, lvl, goal, run, hist, tests, pain, fav, jump, jlog}`. `restore()` bygger `S` op felt for felt, så nye felter skal også med der.
+  `{log, lvl, goal, run, hist, tests, pain, fav, jump, jlog, efav}`. `restore()` bygger `S` op felt for felt, så nye felter skal også med der.
 - `tr_navn` og `tr_billede` ligger i `localStorage` for sig.
 - `render()` tegner den aktuelle `view` (`home`, `week`, `jump`, `food`, `help`, og den skjulte `run`) i `<main id="m">`. Træningen styres af `W` og `timer`.
 
