@@ -137,9 +137,8 @@ function render(){
   <div class="card"><b>Tal med en læge først</b><p>hvis du har smerter i forvejen, hjertesygdom, forhøjet blodtryk, er gravid eller bliver svimmel. Får du brystsmerter eller unormal åndenød, så stop og ring 112.</p></div>
   <div class="card"><b>Gør den personlig</b><p><label for="nm">Dit navn</label></p><input type="text" id="nm" value="${esc(NAME)}" maxlength="30" oninput="setName(this.value)">
   <p><label for="pf">Billede til velkomstskærmen</label></p><input type="file" id="pf" accept="image/*" onchange="setPic(this.files[0])"><p id="pmsg" aria-live="polite"></p><div class="row"><button onclick="splash()">Vis velkomst</button><button onclick="PIC='';put('tr_billede','');splash()">Brug standardbilledet</button></div></div>
-  <div class="card"><b>Læg på hjemmeskærmen</b><p>Åbn siden i Safari, tryk på Del og vælg Føj til hjemmeskærm.</p></div>
-  <h2>Sikkerhedskopi</h2><p class="sub">Dine data ligger kun på denne telefon.</p><textarea id="bk" rows="4" aria-label="Sikkerhedskopi">${JSON.stringify(S).replace(/</g,"&lt;")}</textarea>
-  <div class="row"><button onclick="copy()">Kopiér</button><button onclick="restore()">Gendan fra feltet</button></div><p id="msg" aria-live="polite"></p>`;}
+  <details class="card" id="bkd"><summary>Sikkerhedskopi</summary><p class="sub">Dine data ligger kun på denne telefon. Kopiér teksten og gem den et sikkert sted, fx i Noter.</p><textarea id="bk" rows="4" aria-label="Sikkerhedskopi">${JSON.stringify(S).replace(/</g,"&lt;")}</textarea>
+  <div class="row"><button onclick="copy()">Kopiér</button><button onclick="restore()">Gendan fra feltet</button></div><p id="msg" aria-live="polite"></p></details>`;}
 }
 function copy(){const b=$("bk");b.select();navigator.clipboard.writeText(b.value).then(()=>$("msg").textContent="Kopieret. Gem teksten i Noter.").catch(()=>$("msg").textContent="Hold fingeren på teksten og vælg Kopiér.")}
 function restore(){try{const d=JSON.parse($("bk").value);if(!Array.isArray(d.log))throw 0;const num=(v,hi)=>Math.min(hi,Math.max(0,Math.round(+v)||0)),list=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==="number");

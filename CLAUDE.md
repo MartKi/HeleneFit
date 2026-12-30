@@ -31,7 +31,7 @@ En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPho
 5. **Sjip:** 8 trin med intervaller (`JUMP`: runder, sekunder sjip, sekunder pause, hvordan), fra 6 × 20 sekunder til 3 × 3 minutter. Intervaltimer med 90 sekunders opvarmning, bip de sidste 3 sekunder af hvert interval og skærmen holdt tændt (`jstart()`, `jtoggle()`, `jnext()`). En sjipning gemmes i `S.jlog`, når mindst halvdelen af runderne er gennemført. "Let" to gange i træk rykker hende et trin op, og "Hårdt" på en ufærdig sjipning rykker et trin ned. Fanen minder om en hviledag, hvis hun sjippede i går.
    - **Løb** er skjult: fjernet fra menuen i `render()`, men koden og `S.run` er bevaret. Sæt `["run","Løb"]` ind i menuen igen for at vise den.
 6. **Frokost:** 57 sunde retter, der kan laves på forhånd, med ingredienser, fremgangsmåde, holdbarhed og en kort guide til opbevaring. Filtre (`FCAT`) for kylling og kalkun, kød, fisk, vegetar, kan fryses og højst 20 minutter. Knappen "Foreslå en ret" (`fpick()`) åbner en tilfældig ret inden for det valgte filter. Hjertet ved hver ret (`ffav()`) gemmer den som favorit i `S.fav` (retternes navne). Favoritter står øverst og har deres eget filter.
-7. **Hjælp:** navn, billede, sikkerhedskopi (kopiér og gendan).
+7. **Hjælp:** navn, billede og en sammenfoldet sikkerhedskopi (`#bkd`, kopiér og gendan).
 
 En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemført. Hver gennemført øvelse gemmes med det samme.
 
