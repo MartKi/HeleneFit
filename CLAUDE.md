@@ -1,0 +1,73 @@
+# HeleneFit: overlevering
+
+En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPhone fra hjemmeskærmen. Målet er at gøre hende stærkere, styrke ryg, nakke, skuldre og knæ og gøre hende klar til at begynde at løbe.
+
+## Status
+
+- Live: https://martki.github.io/HeleneFit/ (GitHub Pages fra `main`, mappen `/ (root)`).
+- Hun er lige begyndt at bruge appen. Lad hende bruge den et par uger, før der kommer store ændringer.
+
+## Filer
+
+| Fil | Indhold |
+|---|---|
+| `index.html` | Hele appen: HTML, CSS og JavaScript i én fil. Ingen build, ingen afhængigheder. |
+| `helene.jpg` | Tegningen til velkomstskærmen (1008 × 1792). |
+| `apple-touch-icon.png` | iOS-ikon, 180 × 180, et udsnit af tegningen. |
+| `.nojekyll` | Får Pages til at sende filerne ud direkte uden Jekyll. |
+
+## Funktioner
+
+1. **Velkomstskærm** ved hver start: tegningen, "Kom så, Helene!" og en tilfældig peptalk (`LINES`). Den forsvinder efter 3,5 sekunder eller ved et tryk. Et billede valgt under Hjælp vises i stedet for `helene.jpg`. Mangler begge, vises et stort forbogstav.
+2. **I dag:** foreslår næste program i rækken A, B, C og varighed på 10, 15 eller 22 minutter.
+   - A: Ben og knæ. B: Ryg, nakke og skuldre. C: Hele kroppen.
+   - Der er også en siddepause på 3 minutter.
+3. **Træning:** opvarmning, rund timer, pause og knapperne Lettere, Sværere, Spring over og Afslut. Hver øvelse har tre niveauer og et link til en YouTube-søgning.
+4. **Udvikling:** ugemål, niveauskift over tid, træninger pr. måned, månedlig styrketest og en ugentlig score fra 0 til 10 for ryg/nakke, skuldre og knæ.
+5. **Løb:** en gå/løb-plan i trin (`RUN`).
+6. **Hjælp:** navn, billede, sikkerhedskopi (kopiér og gendan).
+
+En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemført. Hver gennemført øvelse gemmes med det samme.
+
+## Opbygning af koden
+
+- `E`: øvelserne. Hver nøgle har `[navne for let/normal/svær, tip, YouTube-søgeord]`.
+- `P`: de tre programmer og deres øvelser.
+- `RUN`: trinene i løbeplanen.
+- `S`: al tilstand, gemt som JSON i `localStorage` under nøglen `traening1`:
+  `{log, lvl, goal, run, hist, tests, pain}`.
+- `tr_navn` og `tr_billede` ligger i `localStorage` for sig.
+- `render()` tegner den aktuelle `view` (`home`, `week`, `run`, `help`) i `<main id="m">`. Træningen styres af `W` og `timer`.
+
+**Data:** Alt ligger kun på hendes telefon. Skift aldrig `KEY` eller strukturen i `S` uden en migrering, ellers mister hun sin historik. Nye felter skal have en standardværdi i `S`, så gamle data stadig kan indlæses. Adressen må ikke skifte, for `localStorage` er knyttet til den.
+
+## Design
+
+- Farverne er taget fra velkomsttegningen og defineret som CSS-variabler i `:root`, med et mørkt tema i `prefers-color-scheme: dark`.
+  - `--acc` magenta `#d1207f` og `--acc2` lilla `#6a2c9e`: knapper og "Din uge"-kortet, som overgang.
+  - `--warm` gul `#ffc20e`: timerring og fremdrift. Brug aldrig gul bag hvid tekst.
+  - `--cyan` `#0b86c0`: ikonet for siddepausen.
+- Skrifttype: systemskrift, overskrifter i serif (`ui-serif`, "New York").
+- Store trykflader og ingen små knapper. Det skal kunne bruges med svedige fingre.
+
+## Sådan arbejder du her
+
+- **Sprog:** al tekst i appen er på dansk, kort og venlig. Brug ikke tankestreger i teksterne.
+- **Test** i Chromium med Playwright, iPhone 13-emulering, både lyst og mørkt tema. Server mappen med en lille lokal HTTP-server, så `helene.jpg` kan indlæses. Tjek, at der ingen JavaScript-fejl er.
+- **Udgiv:** push til `main`. Pages bygger på 1 til 3 minutter. På telefonen skal appen lukkes helt og åbnes igen.
+- **Ikonet** hentes kun, når appen føjes til hjemmeskærmen. Et nyt ikon kræver, at appen fjernes og tilføjes igen.
+- **Privatliv:** repoet og siden er offentlige. Læg ingen personlige oplysninger om helbred, vægt eller lignende i repoet, heller ikke i commits eller her.
+
+## Forsigtighed med indholdet
+
+- Programmet er lavet ud fra almindelige anbefalinger, ikke af en fysioterapeut. Ved vedvarende smerter skal hun skrue ned og få en fysioterapeut til at se på det.
+- Hold løbeplanen trinvis. Styrke og rask gang kommer før løb.
+- Hold registreringen let. For mange målinger gør appen til en pligt.
+
+## Idéer til senere
+
+Først når hun har brugt appen et stykke tid, og helst ud fra hendes egen feedback:
+
+- Faste videoer i stedet for YouTube-søgninger.
+- Påmindelser (kræver en hjemmeskærmsapp på iOS 16.4 eller nyere og en push-tjeneste).
+- En simpel graf over styrketestene.
