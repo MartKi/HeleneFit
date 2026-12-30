@@ -82,7 +82,7 @@ let NAME=get("tr_navn")||"Helene",PIC=get("tr_billede");
 const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LINES=["Superkræfter bygges ét sæt ad gangen","Stærk ryg, stolt holdning","10 minutter slår 0 minutter","Dine knæ siger tak"];
 function splash(){const el=$("splash"),n=esc(NAME);
- el.innerHTML=`${PIC.startsWith("data:image/")?`<img class="art" src="${esc(PIC)}" alt="Tegning af ${n||"dig"} i superform">`:`<span class="mono" aria-hidden="true">${n?n[0]:"★"}</span>`}<span class="cap"><span class="sname">${n?"Kom så, "+n+"!":"Kom så!"}</span><span>${LINES[Math.floor(Math.random()*LINES.length)]}</span><small>Tryk for at fortsætte</small></span>`;
+ el.innerHTML=`<span class="mono" aria-hidden="true">${n?n[0]:"★"}</span><img class="art" src="${PIC.startsWith("data:image/")?esc(PIC):"helene.jpg"}" alt="Tegning af ${n||"dig"} i superform" onerror="this.remove()"><span class="cap"><span class="sname">${n?"Kom så, "+n+"!":"Kom så!"}</span><span>${LINES[Math.floor(Math.random()*LINES.length)]}</span><small>Tryk for at fortsætte</small></span>`;
  el.hidden=false;const hide=()=>el.hidden=true;el.onclick=hide;setTimeout(hide,3500)}
 function setName(v){NAME=v.trim().slice(0,30);put("tr_navn",NAME)}
 function setPic(f){if(!f)return;const img=new Image(),u=new FileReader();
@@ -104,7 +104,7 @@ function render(){
  else{m.innerHTML=`<h1>Hjælp</h1><div class="card"><b>Smerteregel (tommelfingerregel)</b><p>Let ømhed er normalt. Stop ved skarp smerte, hævelse eller smerte, der stadig er værre næste dag. Vælg en lettere version næste gang.</p></div>
   <div class="card"><b>Tal med en læge først</b><p>hvis du har smerter i forvejen, hjertesygdom, forhøjet blodtryk, er gravid eller bliver svimmel. Får du brystsmerter eller unormal åndenød, så stop og ring 112.</p></div>
   <div class="card"><b>Gør den personlig</b><p><label for="nm">Dit navn</label></p><input type="text" id="nm" value="${esc(NAME)}" maxlength="30" oninput="setName(this.value)">
-  <p><label for="pf">Billede til velkomstskærmen</label></p><input type="file" id="pf" accept="image/*" onchange="setPic(this.files[0])"><p id="pmsg" aria-live="polite"></p><div class="row"><button onclick="splash()">Vis velkomst</button><button onclick="PIC='';put('tr_billede','');splash()">Fjern billedet</button></div></div>
+  <p><label for="pf">Billede til velkomstskærmen</label></p><input type="file" id="pf" accept="image/*" onchange="setPic(this.files[0])"><p id="pmsg" aria-live="polite"></p><div class="row"><button onclick="splash()">Vis velkomst</button><button onclick="PIC='';put('tr_billede','');splash()">Brug standardbilledet</button></div></div>
   <div class="card"><b>Læg på hjemmeskærmen</b><p>Åbn siden i Safari, tryk på Del og vælg Føj til hjemmeskærm.</p></div>
   <h2>Sikkerhedskopi</h2><p class="sub">Dine data ligger kun på denne telefon.</p><textarea id="bk" rows="4" aria-label="Sikkerhedskopi">${JSON.stringify(S).replace(/</g,"&lt;")}</textarea>
   <div class="row"><button onclick="copy()">Kopiér</button><button onclick="restore()">Gendan fra feltet</button></div><p id="msg" aria-live="polite"></p>`;}
