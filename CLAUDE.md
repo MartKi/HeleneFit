@@ -57,7 +57,7 @@ En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemf�
   - `--cyan` `#0b86c0`: ikonet for siddepausen.
 - Skrifttype: systemskrift, overskrifter i serif (`ui-serif`, "New York").
 - Store trykflader og ingen små knapper. Det skal kunne bruges med svedige fingre.
-- **Hele skærmen:** `viewport-fit=cover` og `apple-mobile-web-app-status-bar-style` `black-translucent` lader velkomstskærmen gå helt op under uret og ned under hjemmelinjen. Derfor har `main` luft til `env(safe-area-inset-top)`, `nav` til `safe-area-inset-bottom`, og en magenta-lilla stribe (`body::before`) ligger bag uret, så den hvide tekst der kan læses. Fjern ikke disse sammen hver for sig.
+- **Statuslinjen:** iOS 26.1 og nyere viser ikke længere `black-translucent` som gennemsigtig, så tagget er fjernet. Uret ligger i en uigennemsigtig bjælke over siden og tager farve efter `theme-color` (appens baggrund i lyst og mørkt tema) eller `body`-baggrunden. Mens velkomstskærmen vises, sætter `splash()` begge til turkis `#16b3c9`, som er farven øverst i tegningen. `viewport-fit=cover` og luften til `env(safe-area-inset-*)` er bevaret, så siden stadig passer, hvis iOS ændrer opførsel igen. Ændringer i statuslinjen kræver, at appen fjernes fra hjemmeskærmen og tilføjes igen.
 
 ## Sådan arbejder du her
 
