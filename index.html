@@ -36,7 +36,8 @@ small,.sub{color:var(--sub);font-size:14px}a{color:var(--acc)}.clock{font-size:6
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -4px 20px rgba(0,0,0,.07)}
 nav button{flex:1;padding:8px 0;font-size:13px;border:0;background:none;color:var(--sub)}nav button.on{border:0;background:var(--bg);color:var(--acc);font-weight:600}
 textarea,select,input[type=number],input[type=text]{width:100%;font:16px -apple-system,system-ui,sans-serif;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px}
-#splash{position:fixed;inset:0;z-index:9;border:0;border-radius:0;width:100vw;height:100vh;height:100dvh;margin:0;min-height:0;box-shadow:none;padding:0;color:#fff;background:#12a9d6;display:block;overflow:hidden}
+#splash{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9;margin:0;padding:0;color:#fff;background:#12a9d6;display:block;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.sp{background:linear-gradient(#16b3c9 50%,#0d1626 50%)}html.sp body{background:transparent}html.sp body::before{display:none}
 #splash:active{transform:none}#splash[hidden]{display:none}
 .rec summary{position:relative;padding-right:52px}.fav{position:absolute;top:-6px;right:-6px;width:48px;height:48px;min-height:48px;padding:0;border:0;border-radius:50%;background:none;font-size:26px;line-height:1;color:var(--sub);box-shadow:none}.fav.on{color:var(--acc)}
 .go small{color:rgba(255,255,255,.9);font-weight:400}
@@ -45,7 +46,7 @@ textarea,select,input[type=number],input[type=text]{width:100%;font:16px -apple-
 .rec summary{cursor:pointer;list-style:none}.rec summary::-webkit-details-marker{display:none}.rec h3{font-size:16px;margin:14px 0 4px}.rec ul,.rec ol{margin:4px 0;padding-left:22px}.rec li{margin:3px 0}
 .tc{margin:4px 0 18px}.tc svg{display:block;width:100%;height:auto;margin-top:6px;touch-action:pan-y}.tc svg text{font-size:11px;fill:var(--sub)}.tc svg .vl{font-size:13px;font-weight:600;fill:var(--text)}.gl{stroke:var(--line);stroke-width:1}.ln{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.pt{fill:var(--acc);stroke:var(--card);stroke-width:2}.cx{stroke:var(--sub);stroke-width:1;stroke-dasharray:3 3}.tip{min-height:1.5em;margin:2px 0}.tc ul{margin:4px 0;padding-left:20px}
 .mono{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:30vh;font-size:min(60vw,320px);font-weight:800;line-height:1;color:rgba(255,255,255,.9);background:radial-gradient(circle at 30% 20%,#ffe23a,#ec2f8c 45%,#1fb6e0);animation:pop .6s ease-out}
-.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;animation:pop .6s ease-out}
+.art{position:absolute;top:calc(-1px - env(safe-area-inset-top));bottom:calc(-1px - env(safe-area-inset-bottom));left:0;width:100%;height:calc(100% + 2px + env(safe-area-inset-top) + env(safe-area-inset-bottom));object-fit:cover;object-position:50% 0;animation:pop .6s ease-out}
 .cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:90px 20px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.82) 55%)}
 .cap small{color:#ddd}.sname{font-size:36px;animation:up .6s .2s both}
 @keyframes pop{from{transform:scale(1.08);opacity:0}}@keyframes up{from{transform:translateY(10px);opacity:0}}
@@ -54,7 +55,7 @@ summary{cursor:pointer;color:var(--acc);font-weight:600;padding:10px 0}
 </style>
 </head>
 <body>
-<button id="splash" hidden></button>
+<div id="splash" role="button" tabindex="0" hidden></div>
 <main id="m"></main>
 <nav id="n"></nav>
 <script src="retter.js"></script>
@@ -105,7 +106,7 @@ const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 const LINES=["Superkræfter bygges ét sæt ad gangen","Stærk ryg, stolt holdning","10 minutter slår 0 minutter","Dine knæ siger tak"];
 function splash(){const el=$("splash"),n=esc(NAME);
  el.innerHTML=`<span class="mono" aria-hidden="true">${n?n[0]:"★"}</span><img class="art" src="${PIC.startsWith("data:image/")?esc(PIC):"helene.jpg"}" alt="Tegning af ${n||"dig"} i superform" onerror="this.remove()"><span class="cap"><span class="sname">${n?"Kom så, "+n+"!":"Kom så!"}</span><span>${LINES[Math.floor(Math.random()*LINES.length)]}</span><small>Tryk for at fortsætte</small></span>`;
- el.hidden=false;const hide=()=>el.hidden=true;el.onclick=hide;setTimeout(hide,3500)}
+ const R=document.documentElement;el.hidden=false;R.classList.add("sp");const hide=()=>{el.hidden=true;R.classList.remove("sp")};el.onclick=hide;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")hide()};setTimeout(hide,3500)}
 function setName(v){NAME=v.trim().slice(0,30);put("tr_navn",NAME)}
 function setPic(f){if(!f)return;const img=new Image(),u=new FileReader();
  const fail=()=>$("pmsg").textContent="Billedet kunne ikke gemmes. Prøv et andet.";
