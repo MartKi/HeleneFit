@@ -34,6 +34,7 @@ nav button{flex:1;padding:8px 2px;font-size:14px;border:0;background:none;color:
 textarea,select,input[type=number],input[type=text]{width:100%;font:16px -apple-system,system-ui,sans-serif;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px}
 #splash{position:fixed;inset:0;z-index:9;border:0;border-radius:0;width:100%;height:100%;padding:0;color:#fff;background:#12a9d6;display:block;overflow:hidden}
 #splash:active{transform:none}#splash[hidden]{display:none}
+.rec summary{position:relative;padding-right:52px}.fav{position:absolute;top:-6px;right:-6px;width:48px;height:48px;min-height:48px;padding:0;border:0;border-radius:50%;background:none;font-size:26px;line-height:1;color:var(--sub);box-shadow:none}.fav.on{color:var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.chips button{flex:none;width:auto;min-height:40px;padding:6px 14px;border-radius:20px;font-size:15px}
 .rec summary{cursor:pointer;list-style:none}.rec summary::-webkit-details-marker{display:none}.rec h3{font-size:16px;margin:14px 0 4px}.rec ul,.rec ol{margin:4px 0;padding-left:22px}.rec li{margin:3px 0}
 .tc{margin:4px 0 18px}.tc svg{display:block;width:100%;height:auto;margin-top:6px;touch-action:pan-y}.tc svg text{font-size:11px;fill:var(--sub)}.tc svg .vl{font-size:13px;font-weight:600;fill:var(--text)}.gl{stroke:var(--line);stroke-width:1}.ln{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.pt{fill:var(--acc);stroke:var(--card);stroke-width:2}.cx{stroke:var(--sub);stroke-width:1;stroke-dasharray:3 3}.tip{min-height:1.5em;margin:2px 0}.tc ul{margin:4px 0;padding-left:20px}
@@ -73,7 +74,7 @@ hofte:[["Hoftecirkler","Hoftecirkler","Bensving med støtte"],"Løsn op i hofter
 const P={A:["Ben og knæ",["stol","bro","step","taa","side"]],B:["Ryg, nakke og skuldre",["push","ro","engel","hage","fugl"]],C:["Hele kroppen",["stol","push","loft","bug","split"]]};
 const RUN=["Gå rask i 30 minutter","8 x (1 min løb, 2 min gang)","8 x (2 min løb, 2 min gang)","6 x (3 min løb, 90 sek gang)","4 x (5 min løb, 2 min gang)","2 x (10 min løb, 3 min gang)","25 minutters roligt løb"];
 const KEY="traening1";
-let S={log:[],lvl:{},goal:2,run:0,hist:[],tests:[],pain:[]};
+let S={log:[],lvl:{},goal:2,run:0,hist:[],tests:[],pain:[],fav:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 let saved=true;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){saved=false}};
 const $=id=>document.getElementById(id),m=$("m");
@@ -122,7 +123,7 @@ function render(){
 function copy(){const b=$("bk");b.select();navigator.clipboard.writeText(b.value).then(()=>$("msg").textContent="Kopieret. Gem teksten i Noter.").catch(()=>$("msg").textContent="Hold fingeren på teksten og vælg Kopiér.")}
 function restore(){try{const d=JSON.parse($("bk").value);if(!Array.isArray(d.log))throw 0;const num=(v,hi)=>Math.min(hi,Math.max(0,Math.round(+v)||0)),list=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.t==="number");
  S={log:list(d.log).map(x=>({t:x.t,p:String(x.p).slice(0,1),full:!!x.full,feel:["Let","Passende","Hårdt"].includes(x.feel)?x.feel:"",...(x.of?{n:num(x.n,99),of:num(x.of,99)}:{})})),lvl:Object.fromEntries(Object.entries(Object(d.lvl)).filter(([k])=>E[k]).map(([k,v])=>[k,num(v,2)])),goal:d.goal===3?3:2,run:num(d.run,6),
- hist:list(d.hist).filter(x=>E[x.k]).map(x=>({t:x.t,k:x.k,from:num(x.from,2),l:num(x.l,2)})),tests:list(d.tests).map(x=>({t:x.t,chair:num(x.chair,999),push:num(x.push,999),...Object.fromEntries(["goblet","row"].filter(k=>+x["kg_"+k]>0).flatMap(k=>[[k,num(x[k],999)],["kg_"+k,Math.min(60,+x["kg_"+k])]]))})),pain:list(d.pain).map(x=>({t:x.t,ryg:num(x.ryg,10),skulder:num(x.skulder,10),knae:num(x.knae,10)}))};save();$("msg").textContent="Gendannet."}catch(e){$("msg").textContent="Teksten kunne ikke læses. Indsæt hele kopien."}}
+ hist:list(d.hist).filter(x=>E[x.k]).map(x=>({t:x.t,k:x.k,from:num(x.from,2),l:num(x.l,2)})),tests:list(d.tests).map(x=>({t:x.t,chair:num(x.chair,999),push:num(x.push,999),...Object.fromEntries(["goblet","row"].filter(k=>+x["kg_"+k]>0).flatMap(k=>[[k,num(x[k],999)],["kg_"+k,Math.min(60,+x["kg_"+k])]]))})),pain:list(d.pain).map(x=>({t:x.t,ryg:num(x.ryg,10),skulder:num(x.skulder,10),knae:num(x.knae,10)})),fav:(Array.isArray(d.fav)?d.fav:[]).filter(x=>typeof x==="string").map(x=>x.slice(0,80)).slice(0,200)};save();$("msg").textContent="Gendannet."}catch(e){$("msg").textContent="Teksten kunne ikke læses. Indsæt hele kopien."}}
 function start(p){
  let steps=[];
  if(p==="S")steps=["hage","skul","stol"].map(k=>({k,d:45,r:10}));
@@ -170,18 +171,20 @@ function saveTest(){const v={t:Date.now()};for(const[k]of TESTS){const x=$("t_"+
 let tid=null;
 function half(){clearInterval(tid);const end=Date.now()+30000;const tick=()=>{const el=$("half");if(!el)return clearInterval(tid);const l=Math.max(0,Math.ceil((end-Date.now())/1000));el.textContent=l?l+" sek":"Stop! Start 30 sek igen";if(!l)clearInterval(tid)};tick();tid=setInterval(tick,250)}
 // Frokost: retterne ligger i retter.js (FOOD).
-const FCAT=[["alle","Alle"],["kylling","Kylling og kalkun"],["kod","Kød"],["fisk","Fisk"],["veg","Vegetar"],["frys","Kan fryses"],["hurtig","Højst 20 min"]];
+const FCAT=[["alle","Alle"],["fav","Favoritter"],["kylling","Kylling og kalkun"],["kod","Kød"],["fisk","Fisk"],["veg","Vegetar"],["frys","Kan fryses"],["hurtig","Højst 20 min"]];
 let fcat="alle",fopen=-1;
-const fmatch=r=>fcat==="alle"||r.c===fcat||(fcat==="frys"&&r.f)||(fcat==="hurtig"&&r.t<=20);
+const isFav=r=>S.fav.includes(r.n);
+const fmatch=r=>fcat==="alle"||(fcat==="fav"&&isFav(r))||r.c===fcat||(fcat==="frys"&&r.f)||(fcat==="hurtig"&&r.t<=20);
+function ffav(e,i){e.preventDefault();e.stopPropagation();const n=FOOD[i].n;S.fav=isFav(FOOD[i])?S.fav.filter(x=>x!==n):S.fav.concat(n);save();const b=e.currentTarget;b.classList.toggle("on",isFav(FOOD[i]));b.textContent=isFav(FOOD[i])?"♥\uFE0E":"♡\uFE0E";b.setAttribute("aria-pressed",isFav(FOOD[i]));b.setAttribute("aria-label",(isFav(FOOD[i])?"Fjern ":"Gem ")+n+(isFav(FOOD[i])?" fra favoritter":" som favorit"));if(fcat==="fav")food()}
 function fpick(){const l=FOOD.map((r,i)=>i).filter(i=>fmatch(FOOD[i]));if(!l.length)return;let i;do{i=l[Math.floor(Math.random()*l.length)]}while(l.length>1&&i===fopen);fopen=i;food();const el=$("r"+i);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
 function food(){
  if(typeof FOOD==="undefined"){m.innerHTML=`<h1>Frokost</h1><p>Retterne kunne ikke hentes. Tjek, at du er på nettet, og prøv igen.</p>`;return}
- const list=FOOD.map((r,i)=>[r,i]).filter(([r])=>fmatch(r));
+ const list=FOOD.map((r,i)=>[r,i]).filter(([r])=>fmatch(r)).sort((a,b)=>isFav(b[0])-isFav(a[0]));
  m.innerHTML=`<h1>Frokost</h1><p>${FOOD.length} retter, du kan lave på forhånd. Lav to retter om søndagen til mandag, tirsdag og onsdag, og én ret onsdag aften til torsdag og fredag.</p>
  <button class="go" onclick="fpick()">Foreslå en ret</button>
  <div class="chips">${FCAT.map(([k,t])=>`<button class="${fcat===k?"on":""}" onclick="fcat='${k}';fopen=-1;food()">${t}</button>`).join("")}</div>
- <p class="sub">${list.length} retter</p>
- ${list.map(([r,i])=>`<details class="card rec" id="r${i}" ${fopen===i?"open":""}><summary><b>${r.n}</b><br><small class="sub">${r.t} min · ${typeof r.p==="number"?r.p+(r.p===1?" portion":" portioner"):r.p} · holder ${r.h}${r.f?" · kan fryses":""}</small></summary>
+ <p class="sub">${fcat==="fav"&&!list.length?"Ingen favoritter endnu. Tryk på hjertet ved en ret for at gemme den.":list.length+(list.length===1?" ret":" retter")+(S.fav.length&&fcat!=="fav"?". Dine favoritter står øverst.":"")}</p>
+ ${list.map(([r,i])=>`<details class="card rec" id="r${i}" ${fopen===i?"open":""}><summary><button class="fav ${isFav(r)?"on":""}" onclick="ffav(event,${i})" aria-pressed="${isFav(r)}" aria-label="${isFav(r)?"Fjern "+r.n+" fra favoritter":"Gem "+r.n+" som favorit"}">${isFav(r)?"♥\uFE0E":"♡\uFE0E"}</button><b>${r.n}</b><br><small class="sub">${r.t} min · ${typeof r.p==="number"?r.p+(r.p===1?" portion":" portioner"):r.p} · holder ${r.h}${r.f?" · kan fryses":""}</small></summary>
  <h3>Du skal bruge</h3><ul>${r.i.map(x=>`<li>${x}</li>`).join("")}</ul><h3>Sådan gør du</h3><ol>${r.s.map(x=>`<li>${x}</li>`).join("")}</ol><p class="sub"><b>Tip:</b> ${r.tip}</p></details>`).join("")}
  <div class="card"><b>En frokost, der mætter</b><p>Halvdelen grønt, en fjerdedel protein som kylling, fisk, æg, bønner eller skyr, og en fjerdedel fuldkorn som rugbrød, bulgur eller brune ris. Protein og fibre holder dig mæt til eftermiddagen.</p></div>
  <div class="card"><b>Opbevaring</b><p>Lad maden køle hurtigt af, og sæt den i køleskabet inden for et par timer. Hold køleskabet på højst 5 grader. Retter med kød holder 2 til 3 dage, fisk og æggeretter 1 til 2 dage. Frys resten. Varm maden godt igennem, hvis den skal spises varm.</p></div>`}

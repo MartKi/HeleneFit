@@ -27,7 +27,7 @@ En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPho
 4. **Udvikling:** ugemål, niveauskift over tid, træninger pr. måned, månedlig styrketest og en ugentlig score fra 0 til 10 for ryg/nakke, skuldre og knæ.
    - Hver styrketest har sin egen lille linjegraf (`chart()`), med egen y-akse fra 0. Tryk på grafen viser dato og tal (`tip()`), og "Vis tallene" viser alle målinger som tekst. Grafen kræver mindst to målinger.
 5. **Løb:** en gå/løb-plan i trin (`RUN`). Fanen er skjult for nu: den er fjernet fra menuen i `render()`, men koden og `S.run` er bevaret. Sæt `["run","Løb"]` ind i menuen igen for at vise den.
-6. **Frokost:** 57 sunde retter, der kan laves på forhånd, med ingredienser, fremgangsmåde, holdbarhed og en kort guide til opbevaring. Filtre (`FCAT`) for kylling og kalkun, kød, fisk, vegetar, kan fryses og højst 20 minutter. Knappen "Foreslå en ret" (`fpick()`) åbner en tilfældig ret inden for det valgte filter.
+6. **Frokost:** 57 sunde retter, der kan laves på forhånd, med ingredienser, fremgangsmåde, holdbarhed og en kort guide til opbevaring. Filtre (`FCAT`) for kylling og kalkun, kød, fisk, vegetar, kan fryses og højst 20 minutter. Knappen "Foreslå en ret" (`fpick()`) åbner en tilfældig ret inden for det valgte filter. Hjertet ved hver ret (`ffav()`) gemmer den som favorit i `S.fav` (retternes navne). Favoritter står øverst og har deres eget filter.
 7. **Hjælp:** navn, billede, sikkerhedskopi (kopiér og gendan).
 
 En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemført. Hver gennemført øvelse gemmes med det samme.
@@ -40,7 +40,7 @@ En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemf�
 - `V`: fast video pr. øvelse, `[YouTube-id, kanal]`. Videoerne er valgt ud fra titel og kanal, ikke set igennem. Tjek en video, før du skifter den ud.
 - `FOOD` i `retter.js`: frokostretterne som objekter `{n, c, p, t, h, f, i, s, tip}` (navn, kategori `kylling`/`kod`/`fisk`/`veg`, portioner, minutter, holdbarhed, kan fryses, ingredienser, trin, tip). Hold holdbarheden forsigtig: kød og kylling 2 til 3 dage, fisk og æg 1 til 2 dage, vegetar 3 dage. Navnene skal være unikke.
 - `S`: al tilstand, gemt som JSON i `localStorage` under nøglen `traening1`:
-  `{log, lvl, goal, run, hist, tests, pain}`.
+  `{log, lvl, goal, run, hist, tests, pain, fav}`. `restore()` bygger `S` op felt for felt, så nye felter skal også med der.
 - `tr_navn` og `tr_billede` ligger i `localStorage` for sig.
 - `render()` tegner den aktuelle `view` (`home`, `week`, `food`, `help`, og den skjulte `run`) i `<main id="m">`. Træningen styres af `W` og `timer`.
 
