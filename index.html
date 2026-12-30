@@ -46,8 +46,7 @@ html.sp{background:linear-gradient(#16b3c9 50%,#0d1626 50%)}html.sp body{backgro
 .rec summary{cursor:pointer;list-style:none}.rec summary::-webkit-details-marker{display:none}.rec h3{font-size:16px;margin:14px 0 4px}.rec ul,.rec ol{margin:4px 0;padding-left:22px}.rec li{margin:3px 0}
 .tc{margin:4px 0 18px}.tc svg{display:block;width:100%;height:auto;margin-top:6px;touch-action:pan-y}.tc svg text{font-size:11px;fill:var(--sub)}.tc svg .vl{font-size:13px;font-weight:600;fill:var(--text)}.gl{stroke:var(--line);stroke-width:1}.ln{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.pt{fill:var(--acc);stroke:var(--card);stroke-width:2}.cx{stroke:var(--sub);stroke-width:1;stroke-dasharray:3 3}.tip{min-height:1.5em;margin:2px 0}.tc ul{margin:4px 0;padding-left:20px}
 .mono{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:30vh;font-size:min(60vw,320px);font-weight:800;line-height:1;color:rgba(255,255,255,.9);background:radial-gradient(circle at 30% 20%,#ffe23a,#ec2f8c 45%,#1fb6e0);animation:pop .6s ease-out}
-.bgart{position:absolute;top:-60px;left:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(28px) saturate(1.15);transform:scale(1.05)}
-.art{position:absolute;top:env(safe-area-inset-top);left:0;width:100%;height:calc(100% - env(safe-area-inset-top));object-fit:contain;object-position:50% 0;animation:pop .6s ease-out}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;animation:pop .6s ease-out}
 .cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:90px 20px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.82) 55%)}
 .cap small{color:#ddd}.sname{font-size:36px;animation:up .6s .2s both}
 @keyframes pop{from{transform:scale(1.08);opacity:0}}@keyframes up{from{transform:translateY(10px);opacity:0}}
@@ -106,7 +105,7 @@ let NAME=get("tr_navn")||"Helene",PIC=get("tr_billede");
 const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LINES=["Superkræfter bygges ét sæt ad gangen","Stærk ryg, stolt holdning","10 minutter slår 0 minutter","Dine knæ siger tak"];
 function splash(){const el=$("splash"),n=esc(NAME);
- el.innerHTML=`<span class="mono" aria-hidden="true">${n?n[0]:"★"}</span><img class="bgart" aria-hidden="true" alt="" src="${PIC.startsWith("data:image/")?esc(PIC):"helene.jpg"}" onerror="this.remove()"><img class="art" src="${PIC.startsWith("data:image/")?esc(PIC):"helene.jpg"}" alt="Tegning af ${n||"dig"} i superform" onerror="this.remove()"><span class="cap"><span class="sname">${n?"Kom så, "+n+"!":"Kom så!"}</span><span>${LINES[Math.floor(Math.random()*LINES.length)]}</span><small>Tryk for at fortsætte</small></span>`;
+ el.innerHTML=`<span class="mono" aria-hidden="true">${n?n[0]:"★"}</span><img class="art" src="${PIC.startsWith("data:image/")?esc(PIC):"helene.jpg"}" alt="Tegning af ${n||"dig"} i superform" onerror="this.remove()"><span class="cap"><span class="sname">${n?"Kom så, "+n+"!":"Kom så!"}</span><span>${LINES[Math.floor(Math.random()*LINES.length)]}</span><small>Tryk for at fortsætte</small></span>`;
  const R=document.documentElement;el.hidden=false;R.classList.add("sp");const hide=()=>{el.hidden=true;R.classList.remove("sp")};el.onclick=hide;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")hide()};setTimeout(hide,3500)}
 function setName(v){NAME=v.trim().slice(0,30);put("tr_navn",NAME)}
 function setPic(f){if(!f)return;const img=new Image(),u=new FileReader();
