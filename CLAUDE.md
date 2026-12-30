@@ -26,7 +26,8 @@ En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPho
 3. **Træning:** opvarmning, rund timer, pause og knapperne Lettere, Sværere, Spring over og Afslut. Hver øvelse har tre niveauer og et link til en fast YouTube-video (`V`). Mangler en video, bruges en YouTube-søgning.
 4. **Udvikling:** ugemål, niveauskift over tid, træninger pr. måned, månedlig styrketest og en ugentlig score fra 0 til 10 for ryg/nakke, skuldre og knæ.
    - Hver styrketest har sin egen lille linjegraf (`chart()`), med egen y-akse fra 0. Tryk på grafen viser dato og tal (`tip()`), og "Vis tallene" viser alle målinger som tekst. Grafen kræver mindst to målinger.
-5. **Løb:** en gå/løb-plan i trin (`RUN`). Fanen er skjult for nu: den er fjernet fra menuen i `render()`, men koden og `S.run` er bevaret. Sæt `["run","Løb"]` ind i menuen igen for at vise den.
+5. **Sjip:** 8 trin med intervaller (`JUMP`: runder, sekunder sjip, sekunder pause, hvordan), fra 6 × 20 sekunder til 3 × 3 minutter. Intervaltimer med 90 sekunders opvarmning, bip de sidste 3 sekunder af hvert interval og skærmen holdt tændt (`jstart()`, `jtoggle()`, `jnext()`). En sjipning gemmes i `S.jlog`, når mindst halvdelen af runderne er gennemført. "Let" to gange i træk rykker hende et trin op, og "Hårdt" på en ufærdig sjipning rykker et trin ned. Fanen minder om en hviledag, hvis hun sjippede i går.
+   - **Løb** er skjult: fjernet fra menuen i `render()`, men koden og `S.run` er bevaret. Sæt `["run","Løb"]` ind i menuen igen for at vise den.
 6. **Frokost:** 57 sunde retter, der kan laves på forhånd, med ingredienser, fremgangsmåde, holdbarhed og en kort guide til opbevaring. Filtre (`FCAT`) for kylling og kalkun, kød, fisk, vegetar, kan fryses og højst 20 minutter. Knappen "Foreslå en ret" (`fpick()`) åbner en tilfældig ret inden for det valgte filter. Hjertet ved hver ret (`ffav()`) gemmer den som favorit i `S.fav` (retternes navne). Favoritter står øverst og har deres eget filter.
 7. **Hjælp:** navn, billede, sikkerhedskopi (kopiér og gendan).
 
@@ -40,9 +41,9 @@ En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemf�
 - `V`: fast video pr. øvelse, `[YouTube-id, kanal]`. Videoerne er valgt ud fra titel og kanal, ikke set igennem. Tjek en video, før du skifter den ud.
 - `FOOD` i `retter.js`: frokostretterne som objekter `{n, c, p, t, h, f, i, s, tip}` (navn, kategori `kylling`/`kod`/`fisk`/`veg`, portioner, minutter, holdbarhed, kan fryses, ingredienser, trin, tip). Hold holdbarheden forsigtig: kød og kylling 2 til 3 dage, fisk og æg 1 til 2 dage, vegetar 3 dage. Navnene skal være unikke.
 - `S`: al tilstand, gemt som JSON i `localStorage` under nøglen `traening1`:
-  `{log, lvl, goal, run, hist, tests, pain, fav}`. `restore()` bygger `S` op felt for felt, så nye felter skal også med der.
+  `{log, lvl, goal, run, hist, tests, pain, fav, jump, jlog}`. `restore()` bygger `S` op felt for felt, så nye felter skal også med der.
 - `tr_navn` og `tr_billede` ligger i `localStorage` for sig.
-- `render()` tegner den aktuelle `view` (`home`, `week`, `food`, `help`, og den skjulte `run`) i `<main id="m">`. Træningen styres af `W` og `timer`.
+- `render()` tegner den aktuelle `view` (`home`, `week`, `jump`, `food`, `help`, og den skjulte `run`) i `<main id="m">`. Træningen styres af `W` og `timer`.
 
 **Data:** Alt ligger kun på hendes telefon. Skift aldrig `KEY` eller strukturen i `S` uden en migrering, ellers mister hun sin historik. Nye felter skal have en standardværdi i `S`, så gamle data stadig kan indlæses. Adressen må ikke skifte, for `localStorage` er knyttet til den.
 
@@ -66,7 +67,7 @@ En træning tæller i ugemålet, når mindst halvdelen af øvelserne er gennemf�
 ## Forsigtighed med indholdet
 
 - Programmet er lavet ud fra almindelige anbefalinger, ikke af en fysioterapeut. Ved vedvarende smerter skal hun skrue ned og få en fysioterapeut til at se på det.
-- Hold løbeplanen trinvis. Styrke og rask gang kommer før løb.
+- Hold løbe- og sjippeplanen trinvis. Styrke kommer før hop og løb, og der skal være en hviledag mellem sjipninger.
 - Hold registreringen let. For mange målinger gør appen til en pligt.
 
 ## Idéer til senere
