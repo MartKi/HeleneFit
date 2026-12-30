@@ -20,7 +20,7 @@ En lille træningswebapp, "Min træning", til Helene. Den kører på hendes iPho
 
 ## Funktioner
 
-1. **Velkomstskærm** ved hver start: tegningen, "Kom så, Helene!" og en peptalk fra `LINES` (100 korte linjer). `line()` trækker dem i blandet rækkefølge uden gentagelser, til alle er vist, og gemmer den resterende rækkefølge i `localStorage` under `tr_citat`. Den forsvinder efter 3,5 sekunder eller ved et tryk. Et billede valgt under Profil vises i stedet for `helene.jpg`. Mangler begge, vises et stort forbogstav.
+1. **Velkomstskærm** ved hver start: tegningen, "Kom så, Helene!" og en peptalk fra `LINES` (100 korte linjer). `line()` trækker dem i blandet rækkefølge uden gentagelser, til alle er vist, og gemmer den resterende rækkefølge i `localStorage` under `tr_citat`. Den forsvinder efter 6 sekunder eller ved et tryk. Forbogstavet (`.mono`) er skjult og vises kun, hvis billedet ikke kan hentes, og `helene.jpg` hentes på forhånd (`preload`). Et billede valgt under Profil vises i stedet for `helene.jpg`. Mangler begge, vises et stort forbogstav.
 2. **I dag:** foreslår næste program i rækken A, B, C og varighed på 10, 15 eller 22 minutter.
    - A: Ben og knæ. B: Ryg, nakke og skuldre. C: Hele kroppen.
    - **På arbejdet:** 4 korte pauser i kontortøj uden gulv og udstyr (`PAUSE`: navn, undertekst, øvelser, sekunder): nakke og skuldre, ryg, lynpause og op og stå. Pauserne tæller ikke i ugemålet. `S` er den gamle siddepause, så gamle logs stadig passer.

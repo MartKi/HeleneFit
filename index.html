@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#f2f7fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#120f22" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="helene.jpg">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>
 :root{--bg:#f2f7fb;--card:#fff;--text:#1d1630;--sub:#625c74;--line:#e2e4ef;--acc:#d1207f;--acc2:#6a2c9e;--on:#fff;--warm:#ffc20e;--cyan:#0b86c0;--sh:0 6px 20px rgba(40,30,90,.09)}
@@ -46,6 +47,7 @@ html.sp,html.sp body{background:#16b3c9}html.sp body::before{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.chips button{flex:none;width:auto;min-height:40px;padding:6px 14px;border-radius:20px;font-size:15px}
 .rec summary{cursor:pointer;list-style:none}.rec summary::-webkit-details-marker{display:none}.rec h3{font-size:16px;margin:14px 0 4px}.rec ul,.rec ol{margin:4px 0;padding-left:22px}.rec li{margin:3px 0}
 .tc{margin:4px 0 18px}.tc svg{display:block;width:100%;height:auto;margin-top:6px;touch-action:pan-y}.tc svg text{font-size:11px;fill:var(--sub)}.tc svg .vl{font-size:13px;font-weight:600;fill:var(--text)}.gl{stroke:var(--line);stroke-width:1}.ln{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.pt{fill:var(--acc);stroke:var(--card);stroke-width:2}.cx{stroke:var(--sub);stroke-width:1;stroke-dasharray:3 3}.tip{min-height:1.5em;margin:2px 0}.tc ul{margin:4px 0;padding-left:20px}
+.mono[hidden]{display:none}
 .mono{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:30vh;font-size:min(60vw,320px);font-weight:800;line-height:1;color:rgba(255,255,255,.9);background:radial-gradient(circle at 30% 20%,#ffe23a,#ec2f8c 45%,#1fb6e0);animation:pop .6s ease-out}
 .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;animation:pop .6s ease-out}
 .cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:90px 20px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.82) 55%)}
@@ -110,8 +112,8 @@ function line(){let d;try{d=JSON.parse(localStorage.getItem("tr_citat"))}catch(e
  if(!Array.isArray(d)||!d.length||d.some(i=>!(i in LINES))){d=LINES.map((_,i)=>i);for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}}
  const n=d.pop();try{localStorage.setItem("tr_citat",JSON.stringify(d))}catch(e){}return LINES[n]}
 function splash(){const el=$("splash"),n=esc(NAME);
- el.innerHTML=`<span class="mono" aria-hidden="true">${n?n[0]:"★"}</span><img class="art" src="${PIC.startsWith("data:image/")?esc(PIC):"helene.jpg"}" alt="Tegning af ${n||"dig"} i superform" onerror="this.remove()"><span class="cap"><span class="sname">${n?"Kom så, "+n+"!":"Kom så!"}</span><span>${line()}</span><small>Tryk for at fortsætte</small></span>`;
- const R=document.documentElement,tc=[...document.querySelectorAll('meta[name="theme-color"]')],old=tc.map(m=>m.content);el.hidden=false;R.classList.add("sp");tc.forEach(m=>m.content="#16b3c9");const hide=()=>{el.hidden=true;R.classList.remove("sp");tc.forEach((m,i)=>m.content=old[i])};el.onclick=hide;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")hide()};setTimeout(hide,3500)}
+ el.innerHTML=`<span class="mono" aria-hidden="true" hidden>${n?n[0]:"★"}</span><img class="art" src="${PIC.startsWith("data:image/")?esc(PIC):"helene.jpg"}" alt="Tegning af ${n||"dig"} i superform" onerror="const m=this.parentNode.querySelector('.mono');if(m)m.hidden=false;this.remove()"><span class="cap"><span class="sname">${n?"Kom så, "+n+"!":"Kom så!"}</span><span>${line()}</span><small>Tryk for at fortsætte</small></span>`;
+ const R=document.documentElement,tc=[...document.querySelectorAll('meta[name="theme-color"]')],old=tc.map(m=>m.content);el.hidden=false;R.classList.add("sp");tc.forEach(m=>m.content="#16b3c9");const hide=()=>{el.hidden=true;R.classList.remove("sp");tc.forEach((m,i)=>m.content=old[i])};el.onclick=hide;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")hide()};clearTimeout(splash.t);splash.t=setTimeout(hide,6000)}
 function setName(v){NAME=v.trim().slice(0,30);put("tr_navn",NAME)}
 function setPic(f){if(!f)return;const img=new Image(),u=new FileReader();
  const fail=()=>$("pmsg").textContent="Billedet kunne ikke gemmes. Prøv et andet.";
