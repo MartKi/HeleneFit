@@ -135,8 +135,8 @@ function render(){
  else if(view==="jump")jump();
  else{m.innerHTML=`<h1>Hjælp</h1><div class="card"><b>Smerteregel (tommelfingerregel)</b><p>Let ømhed er normalt. Stop ved skarp smerte, hævelse eller smerte, der stadig er værre næste dag. Vælg en lettere version næste gang.</p></div>
   <div class="card"><b>Tal med en læge først</b><p>hvis du har smerter i forvejen, hjertesygdom, forhøjet blodtryk, er gravid eller bliver svimmel. Får du brystsmerter eller unormal åndenød, så stop og ring 112.</p></div>
-  <div class="card"><b>Gør den personlig</b><p><label for="nm">Dit navn</label></p><input type="text" id="nm" value="${esc(NAME)}" maxlength="30" oninput="setName(this.value)">
-  <p><label for="pf">Billede til velkomstskærmen</label></p><input type="file" id="pf" accept="image/*" onchange="setPic(this.files[0])"><p id="pmsg" aria-live="polite"></p><div class="row"><button onclick="splash()">Vis velkomst</button><button onclick="PIC='';put('tr_billede','');splash()">Brug standardbilledet</button></div></div>
+  <details class="card" id="prof"><summary>Profil</summary><p><label for="nm">Dit navn</label></p><input type="text" id="nm" value="${esc(NAME)}" maxlength="30" oninput="setName(this.value)">
+  <p><label for="pf">Billede til velkomstskærmen</label></p><input type="file" id="pf" accept="image/*" onchange="setPic(this.files[0])"><p id="pmsg" aria-live="polite"></p><div class="row"><button onclick="splash()">Vis velkomst</button><button onclick="PIC='';put('tr_billede','');splash()">Brug standardbilledet</button></div></details>
   <details class="card" id="bkd"><summary>Sikkerhedskopi</summary><p class="sub">Dine data ligger kun på denne telefon. Kopiér teksten og gem den et sikkert sted, fx i Noter.</p><textarea id="bk" rows="4" aria-label="Sikkerhedskopi">${JSON.stringify(S).replace(/</g,"&lt;")}</textarea>
   <div class="row"><button onclick="copy()">Kopiér</button><button onclick="restore()">Gendan fra feltet</button></div><p id="msg" aria-live="polite"></p></details>`;}
 }
